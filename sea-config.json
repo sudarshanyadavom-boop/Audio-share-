@@ -1,0 +1,11 @@
+{
+  "main": "dist/server.bundle.js",
+  "output": "AudioShare.exe",
+  "executable": "node-icon.exe",
+  "disableExperimentalSEAWarning": true,
+  "useCodeCache": true,
+  "assets": {
+    "listen.html": "public/listen.html",
+    "host.html": "public/host.html"
+  }
+}

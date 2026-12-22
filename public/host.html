@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio Share - Host</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImcwIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMzc0MTUxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTExODI3Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjQiIGZpbGw9InVybCgjZzApIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTVlN2ViIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTM4IDIyIHExMiAtOSAyNCAwIi8+PHBhdGggZD0iTTI5IDE0IHEyMSAtMTUgNDIgMCIvPjwvZz48Y2lyY2xlIGN4PSI1MCIgY3k9IjI3IiByPSIzLjYiIGZpbGw9IiNlNWU3ZWIiLz48cGF0aCBkPSJNMjQgNjAgVjU0IGEyNiAyNCAwIDAgMSA1MiAwIFY2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTVlN2ViIiBzdHJva2Utd2lkdGg9IjUuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGcgZmlsbD0iI2ZmZmZmZiI+PGNpcmNsZSBjeD0iMzkiIGN5PSI1NCIgcj0iMTMiLz48Y2lyY2xlIGN4PSI1OCIgY3k9IjUwIiByPSIxNSIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNjciIHI9IjE2Ii8+PGNpcmNsZSBjeD0iMzYiIGN5PSI3MCIgcj0iMTEiLz48Y2lyY2xlIGN4PSI2NSIgY3k9IjY5IiByPSIxMiIvPjwvZz48cmVjdCB4PSIxNSIgeT0iNTQiIHdpZHRoPSIxNCIgaGVpZ2h0PSIyMiIgcng9IjYiIGZpbGw9IiNlNWU3ZWIiLz48cmVjdCB4PSI3MSIgeT0iNTQiIHdpZHRoPSIxNCIgaGVpZ2h0PSIyMiIgcng9IjYiIGZpbGw9IiNlNWU3ZWIiLz48cmVjdCB4PSIxOCIgeT0iNTgiIHdpZHRoPSI1IiBoZWlnaHQ9IjE0IiByeD0iMi41IiBmaWxsPSIjZjViMzAxIi8+PHJlY3QgeD0iNzciIHk9IjU4IiB3aWR0aD0iNSIgaGVpZ2h0PSIxNCIgcng9IjIuNSIgZmlsbD0iI2Y1YjMwMSIvPjxwYXRoIGQ9Ik0yNyA1NCBINzMgVjU4IEw3MSA2NiBRNzAgNjguNSA2NyA2OC41IEg1NSBRNTIuNSA2OC41IDUxLjUgNjYgTDUwIDYyIEw0OC41IDY2IFE0Ny41IDY4LjUgNDUgNjguNSBIMzMgUTMwIDY4LjUgMjkgNjYgTDI3IDU4IFoiIGZpbGw9IiMxZjI5MzciLz48cGF0aCBkPSJNMzAuNSA1NyBINDcuNSBMNDYgNjQuNSBRNDUuNSA2NiA0NCA2NiBIMzQgUTMyLjUgNjYgMzIgNjQuNSBaIiBmaWxsPSIjZWY0NDQ0Ii8+PHBhdGggZD0iTTUyLjUgNTcgSDY5LjUgTDY4IDY0LjUgUTY3LjUgNjYgNjYgNjYgSDU2IFE1NC41IDY2IDU0IDY0LjUgWiIgZmlsbD0iIzIyYTZmNSIvPjxwYXRoIGQ9Ik0yNyA1NiBMMjIgNTQgTTczIDU2IEw3OCA1NCIgc3Ryb2tlPSIjMWYyOTM3IiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTMzIDU5IGw1IDAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii43NSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik01NSA1OSBsNSAwIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNzUiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNDQgNzQgcTYgNiAxMiAwIiBzdHJva2U9IiMyYjE2MDAiIHN0cm9rZS13aWR0aD0iMi44IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=">
+<style>
+  :root {
+    --bg: #0b0b12; --card: #161622; --line: #2a2a3a; --text: #f4f4f8; --dim: #9a9ab0;
+    --accent: #f5b301; --good: #22c55e; --warn: #f59e0b; --bad: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text);
+         background: radial-gradient(1400px 700px at 20% -20%, #2a1f4a 0%, var(--bg) 60%); min-height: 100vh; }
+  header { display: flex; align-items: center; gap: 12px; padding: 12px 22px; border-bottom: 1px solid var(--line); flex: none; }
+  header h1 { font-size: 1.3rem; margin: 0; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #555; }
+  .dot.on { background: var(--good); box-shadow: 0 0 10px var(--good); }
+  #status { color: var(--dim); }
+  body { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(250px, 1fr) minmax(320px, 1.15fr) minmax(300px, 1.25fr);
+         gap: 18px; padding: 18px 22px; max-width: 1500px; width: 100%; margin: 0 auto; }
+  .col { min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+  @media (max-width: 980px) {   /* small windows: stack and scroll normally */
+    body { height: auto; overflow: auto; }
+    main { grid-template-columns: 1fr; }
+    .col:nth-child(2) { order: -1; }
+  }
+  #qrBox { text-align: center; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .legendBox { padding: 0 4px; }
+  .legendBox summary { color: #777; cursor: pointer; font-size: 0.85rem; }
+  .legendBox .legend { line-height: 2.1; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-bottom: 18px; }
+  .col > .card:last-child { margin-bottom: 0; }
+  .card h2 { font-size: 1rem; margin: 0 0 14px; color: var(--dim); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  .btn { font-size: 1rem; font-weight: 700; padding: 12px 18px; border-radius: 12px; border: 0; cursor: pointer;
+         background: var(--accent); color: #1a1400; }
+  .btn.wide { width: 100%; font-size: 1.1rem; padding: 15px; }
+  .btn.ok { background: var(--good); color: #04210f; }
+  .btn.no { background: transparent; color: var(--bad); border: 1px solid #4a2430; }
+  .btn.small { padding: 8px 12px; font-size: 0.9rem; }
+  .btn:disabled { opacity: 0.45; cursor: default; }
+  ol.steps { color: var(--dim); padding-left: 20px; line-height: 1.7; margin: 0 0 16px; }
+  ol.steps b { color: var(--text); }
+  .level { height: 10px; background: #0f0f18; border-radius: 6px; overflow: hidden; margin-top: 16px; }
+  .level div { height: 100%; width: 0%; background: linear-gradient(90deg, var(--good), var(--accent)); transition: width 80ms linear; }
+  .levelNote { color: var(--dim); font-size: 0.85rem; margin-top: 6px; }
+
+  #qrBox { text-align: center; }
+  :root { --qr: min(42vh, 26vw, 340px); }
+  .qrFrame { width: var(--qr); height: var(--qr); margin: 4px auto 0; position: relative; }
+  #qr { background: #fff; border-radius: 16px; width: var(--qr); height: var(--qr); padding: 8px; }
+  #qrWait { width: var(--qr); height: var(--qr); border-radius: 14px; border: 2px dashed var(--line); display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 10px; color: var(--dim); font-size: 0.9rem; padding: 18px; text-align: center; }
+  #qrWait[hidden] { display: none; }
+  #qrWait .pop { font-size: 4rem; animation: bob 2.4s ease-in-out infinite; }
+  #qrWait.err { border-color: #5a2430; color: var(--bad); }
+  @keyframes bob { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-8px) rotate(4deg); } }
+  .code { font-size: 2.4rem; letter-spacing: 0.35em; font-weight: 800; color: var(--accent); margin: 10px 0 4px; padding-left: 0.35em; }
+  .url { font-family: ui-monospace, monospace; color: var(--dim); font-size: 0.9rem; }
+  select, input[type=number] { font-size: 0.95rem; padding: 7px 8px; background: #0f0f18; color: var(--text); border: 1px solid var(--line); border-radius: 8px; }
+  .codeTools { display: flex; gap: 8px; justify-content: center; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+  .codeTools[hidden] { display: none; }
+  .codeTools input { width: 84px; text-align: center; letter-spacing: 0.2em; font-size: 1rem; padding: 8px; background: #0f0f18; color: var(--text); border: 1px solid var(--line); border-radius: 8px; }
+  .codeTools .btn { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .codeTools .btn.confirm { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .share { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
+  .share[hidden] { display: none; }
+  .share a.btn { text-decoration: none; display: inline-flex; align-items: center; }
+  .hint { display: block; color: var(--dim); font-size: 0.78rem; line-height: 1.3; }
+  .codeNote { color: var(--dim); font-size: 0.8rem; margin-top: 8px; min-height: 1em; }
+  .alt { color: var(--dim); font-size: 0.85rem; margin-top: 12px; }
+
+  .row { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #111; flex: none; }
+  .who { flex: 1; min-width: 0; }
+  .who .name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .who .info { color: var(--dim); font-size: 0.85rem; }
+  .chip { font-size: 0.85rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+  .chip.good { background: rgba(34,197,94,0.15); color: var(--good); }
+  .chip.warn { background: rgba(245,158,11,0.15); color: var(--warn); }
+  .chip.bad  { background: rgba(239,68,68,0.15); color: var(--bad); }
+  .empty { color: #666; padding: 8px 0; }
+  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; color: var(--dim); font-size: 0.9rem; }
+  .count { color: var(--text); font-weight: 700; }
+  .reqCard { border-color: var(--accent); }
+  .health h2 { margin-bottom: 10px; }
+  .ok { color: var(--good); }
+  .prob { border-left: 3px solid var(--warn); padding: 8px 12px; margin: 10px 0; background: rgba(245,158,11,0.06); border-radius: 0 10px 10px 0; }
+  .prob.bad { border-left-color: var(--bad); background: rgba(239,68,68,0.06); }
+  .prob b { display: block; margin-bottom: 4px; }
+  .prob ol { margin: 4px 0 0; padding-left: 20px; color: var(--dim); font-size: 0.9rem; line-height: 1.55; }
+  .issue { color: var(--warn); }
+  .toasts { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 5; }
+  .toast { background: var(--accent); color: #1a1400; font-weight: 700; padding: 12px 18px; border-radius: 14px;
+           box-shadow: 0 10px 30px rgba(0,0,0,.45); animation: drop .35s ease-out; max-width: 520px; }
+  .toast small { display: block; font-weight: 500; opacity: .75; }
+  @keyframes drop { from { transform: translateY(-16px); opacity: 0 } to { transform: none; opacity: 1 } }
+  .said { color: var(--text); font-size: 0.88rem; margin-top: 3px; }
+  .said span { background: #262640; border-radius: 10px 10px 10px 3px; padding: 3px 9px; display: inline-block; margin: 2px 4px 0 0; }
+  /* Chat: floating button + slide-in panel */
+  .chatBtn { position: fixed; right: 22px; bottom: 20px; z-index: 6; font-size: 1rem; font-weight: 800; padding: 14px 20px; border-radius: 999px;
+             border: 0; background: var(--accent); color: #1a1400; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  .badge { display: inline-block; min-width: 22px; padding: 2px 7px; margin-left: 6px; border-radius: 999px; background: var(--bad); color: #fff; font-size: 0.8rem; }
+  .badge[hidden] { display: none; }
+  .chatPanel { position: fixed; top: 0; right: 0; bottom: 0; width: 380px; max-width: 100vw; z-index: 7; background: #12121c;
+               border-left: 1px solid var(--line); display: flex; flex-direction: column; transform: translateX(100%); transition: transform .25s ease; }
+  .chatPanel.open { transform: none; box-shadow: -20px 0 40px rgba(0,0,0,.5); }
+  .chatHead { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .chatHead b { font-size: 1.05rem; }
+  .chatHead button { background: none; border: 0; color: var(--dim); font-size: 1.4rem; cursor: pointer; }
+  .switch { display: flex; align-items: center; gap: 8px; margin-left: auto; margin-right: 10px; cursor: pointer; font-size: 0.9rem; color: var(--dim); }
+  .switch input { display: none; }
+  .switch span { width: 40px; height: 22px; border-radius: 999px; background: #444; position: relative; transition: background .2s; }
+  .switch span::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: left .2s; }
+  .switch input:checked + span { background: var(--good); }
+  .switch input:checked + span::after { left: 21px; }
+  .switch em { font-style: normal; min-width: 24px; }
+  .chatOff { background: #3a1d1d; color: #fca5a5; font-size: 0.85rem; padding: 8px 14px; }
+  .chatOff[hidden] { display: none; }
+  .mutedTag { font-size: 0.75rem; color: #fca5a5; margin-left: 6px; }
+  .hostLog { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .hostLog:empty::before { content: 'No messages yet. Messages disappear when Audio Share stops.'; color: #666; font-size: 0.9rem; }
+  .m { max-width: 85%; padding: 8px 12px; border-radius: 14px 14px 14px 4px; background: #262640; font-size: 0.95rem; line-height: 1.35; word-wrap: break-word; }
+  .m.mine { align-self: flex-end; background: #4a3a0a; border-radius: 14px 14px 4px 14px; }
+  .m.priv { outline: 1px dashed #a78bfa; }
+  .m .whoLine { display: block; font-size: 0.75rem; color: var(--dim); margin-bottom: 2px; }
+  .chatFoot { border-top: 1px solid var(--line); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .chatFoot .toRow { color: var(--dim); font-size: 0.9rem; }
+  .chatFoot form { display: flex; gap: 8px; }
+  .chatFoot input { flex: 1; font-size: 1rem; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--line); background: #0f0f18; color: var(--text); outline: none; }
+  .chatFoot input:focus { border-color: var(--accent); }
+  .hlogo { vertical-align: middle; margin-right: 10px; border-radius: 9px; }
+  .legend { color: var(--dim); font-size: 0.8rem; margin-top: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <span class="dot" id="dot"></span>
+  <h1><img class="hlogo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImcwIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMzc0MTUxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTExODI3Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjQiIGZpbGw9InVybCgjZzApIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTVlN2ViIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTM4IDIyIHExMiAtOSAyNCAwIi8+PHBhdGggZD0iTTI5IDE0IHEyMSAtMTUgNDIgMCIvPjwvZz48Y2lyY2xlIGN4PSI1MCIgY3k9IjI3IiByPSIzLjYiIGZpbGw9IiNlNWU3ZWIiLz48cGF0aCBkPSJNMjQgNjAgVjU0IGEyNiAyNCAwIDAgMSA1MiAwIFY2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTVlN2ViIiBzdHJva2Utd2lkdGg9IjUuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGcgZmlsbD0iI2ZmZmZmZiI+PGNpcmNsZSBjeD0iMzkiIGN5PSI1NCIgcj0iMTMiLz48Y2lyY2xlIGN4PSI1OCIgY3k9IjUwIiByPSIxNSIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNjciIHI9IjE2Ii8+PGNpcmNsZSBjeD0iMzYiIGN5PSI3MCIgcj0iMTEiLz48Y2lyY2xlIGN4PSI2NSIgY3k9IjY5IiByPSIxMiIvPjwvZz48cmVjdCB4PSIxNSIgeT0iNTQiIHdpZHRoPSIxNCIgaGVpZ2h0PSIyMiIgcng9IjYiIGZpbGw9IiNlNWU3ZWIiLz48cmVjdCB4PSI3MSIgeT0iNTQiIHdpZHRoPSIxNCIgaGVpZ2h0PSIyMiIgcng9IjYiIGZpbGw9IiNlNWU3ZWIiLz48cmVjdCB4PSIxOCIgeT0iNTgiIHdpZHRoPSI1IiBoZWlnaHQ9IjE0IiByeD0iMi41IiBmaWxsPSIjZjViMzAxIi8+PHJlY3QgeD0iNzciIHk9IjU4IiB3aWR0aD0iNSIgaGVpZ2h0PSIxNCIgcng9IjIuNSIgZmlsbD0iI2Y1YjMwMSIvPjxwYXRoIGQ9Ik0yNyA1NCBINzMgVjU4IEw3MSA2NiBRNzAgNjguNSA2NyA2OC41IEg1NSBRNTIuNSA2OC41IDUxLjUgNjYgTDUwIDYyIEw0OC41IDY2IFE0Ny41IDY4LjUgNDUgNjguNSBIMzMgUTMwIDY4LjUgMjkgNjYgTDI3IDU4IFoiIGZpbGw9IiMxZjI5MzciLz48cGF0aCBkPSJNMzAuNSA1NyBINDcuNSBMNDYgNjQuNSBRNDUuNSA2NiA0NCA2NiBIMzQgUTMyLjUgNjYgMzIgNjQuNSBaIiBmaWxsPSIjZWY0NDQ0Ii8+PHBhdGggZD0iTTUyLjUgNTcgSDY5LjUgTDY4IDY0LjUgUTY3LjUgNjYgNjYgNjYgSDU2IFE1NC41IDY2IDU0IDY0LjUgWiIgZmlsbD0iIzIyYTZmNSIvPjxwYXRoIGQ9Ik0yNyA1NiBMMjIgNTQgTTczIDU2IEw3OCA1NCIgc3Ryb2tlPSIjMWYyOTM3IiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTMzIDU5IGw1IDAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii43NSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik01NSA1OSBsNSAwIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNzUiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNDQgNzQgcTYgNiAxMiAwIiBzdHJva2U9IiMyYjE2MDAiIHN0cm9rZS13aWR0aD0iMi44IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" width="34" height="34" alt="">Audio Share · Host</h1>
+  <span id="status">Not sharing yet</span>
+  <button class="btn small no" id="stopAll" style="margin-left:auto">⏻ Stop Audio Share</button>
+</header>
+
+<div class="toasts" id="toasts"></div>
+
+<button class="chatBtn" id="chatBtn">💬 Chat<span class="badge" id="badge" hidden>0</span></button>
+<aside class="chatPanel" id="chatPanel" aria-label="Chat">
+  <div class="chatHead"><b>💬 Chat</b>
+    <label class="switch" title="Let friends chat"><input type="checkbox" id="chatOn" checked><span></span><em id="chatOnTxt">On</em></label>
+    <button id="chatClose" aria-label="Close chat">✕</button></div>
+  <div class="chatOff" id="chatOffNote" hidden>🔕 Chat is off. Friends can read but not send. Only you can post.</div>
+  <div class="hostLog" id="hostLog"></div>
+  <div class="chatFoot">
+    <div class="toRow">To: <select id="chatTo"><option value="all">Everyone</option></select></div>
+    <form id="hostChatForm"><input id="hostChatText" maxlength="300" placeholder="Message…" autocomplete="off">
+      <button class="btn small" type="submit">Send</button></form>
+  </div>
+</aside>
+<main>
+  <!-- Left: sharing + health -->
+  <section class="col">
+    <div class="card">
+      <h2>1 · Share the laptop's sound</h2>
+      <ol class="steps">
+        <li>Click <b>Start sharing</b></li>
+        <li>Choose the <b>Entire screen</b> tab <small class="hint">(movie in a Chrome tab, like YouTube? Pick <b>Chrome Tab</b> instead: only that tab's sound is sent)</small></li>
+        <li>Turn on <b>Also share system audio</b> → <b>Share</b></li>
+      </ol>
+      <button class="btn wide" id="start">Start sharing</button>
+      <div class="level"><div id="levelBar"></div></div>
+      <div class="levelNote" id="levelNote">The bar moves when sound is being captured.</div>
+    </div>
+
+    <div class="card health">
+      <h2>Health check</h2>
+      <div id="health"><span class="ok">✓ All good</span></div>
+    </div>
+
+    <details class="legendBox">
+      <summary>What do the delay colours mean?</summary>
+      <div class="legend">
+        <span class="chip good">under 125 ms</span> not noticeable<br>
+        <span class="chip warn">125–200 ms</span> may be slightly noticeable<br>
+        <span class="chip bad">over 200 ms</span> too slow, left out of matching
+      </div>
+    </details>
+  </section>
+
+  <!-- Middle: the QR code, front and centre -->
+  <section class="col">
+    <div class="card" id="qrBox">
+      <h2>2 · Friends scan to join</h2>
+      <div class="qrFrame">
+        <div id="qrWait"><div class="pop">🍿</div><div id="qrWaitText">Your QR code appears here after you click <b>Start sharing</b></div></div>
+        <img id="qr" alt="QR code to join" hidden>
+      </div>
+      <div class="code" id="code">----</div>
+      <div class="url" id="joinUrl"></div>
+      <div class="codeTools" id="codeTools" hidden>
+        <input id="newCode" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="New room code">
+        <button class="btn small" id="setCode">Set code</button>
+        <button class="btn small" id="shuffle">🔀 Shuffle</button>
+      </div>
+      <div class="codeNote" id="codeNote"></div>
+      <div class="share" id="shareBox" hidden>
+        <button class="btn small ok" id="shareBtn">📤 Share link</button>
+        <a class="btn small" id="shareWa" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn small" id="shareMail">✉️ Email</a>
+        <button class="btn small" id="copyBtn">📋 Copy</button>
+      </div>
+      <div class="alt" id="altBox" hidden>Phone can't open it? Try: <select id="addr"></select></div>
+    </div>
+  </section>
+
+  <!-- Right: people -->
+  <section class="col">
+    <div class="card reqCard" id="reqCard" hidden>
+      <div class="toolbar">
+        <h2 style="margin:0">Waiting for approval</h2>
+        <button class="btn small ok" id="allowAll" hidden>✓ Allow all</button>
+      </div>
+      <div id="requests"></div>
+    </div>
+
+    <div class="card">
+      <h2>Listening</h2>
+      <div class="toolbar">
+        <span><span class="count" id="count">0</span> of
+          <select id="max" aria-label="Maximum listeners"></select> listeners</span>
+        <label><input type="checkbox" id="autoAlign" checked> Match all phones</label>
+      </div>
+      <div id="list"><div class="empty">Nobody yet. Share the QR code!</div></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+let stream = null, ws = null, chain = Promise.resolve();
+let lastSoundAt = Date.now();   // last moment the captured sound wasn't silent
+let serverLost = false;
+let battery = null;
+const peers = new Map();      // phone id -> WebRTC connection
+const names = new Map();      // phone id -> name
+const phoneStats = new Map(); // phone id -> latest delay report
+const requests = new Map();   // phone id -> name (waiting for approval)
+const chats = new Map();      // phone id -> their last few messages
+
+function setStatus(t, on) { $('status').textContent = t; $('dot').className = 'dot' + (on ? ' on' : ''); }
+
+// ---------- Start sharing ----------
+$('start').onclick = async () => {
+  try {
+    stream = await navigator.mediaDevices.getDisplayMedia({
+      video: true,
+      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 2 },
+      systemAudio: 'include',
+      selfBrowserSurface: 'exclude',
+    });
+  } catch (e) {
+    return setStatus('Cancelled. Click Start sharing to try again.');
+  }
+  const audio = stream.getAudioTracks()[0];
+  if (!audio) {
+    stream.getTracks().forEach(t => t.stop());
+    return setStatus('No sound captured. Choose "Entire screen" and turn on "Also share system audio".');
+  }
+  audio.contentHint = 'music';
+  const video = stream.getVideoTracks()[0];
+  if (video) video.applyConstraints({ frameRate: 1 }).catch(() => {});
+  audio.onended = () => location.reload();
+  $('start').disabled = true;
+  $('start').textContent = 'Sharing ✓';
+  setStatus('Sharing laptop sound', true);
+  showLevel(stream);
+  connect();
+};
+
+// Level bar: shows that sound is really being captured (listening only, plays nothing)
+function showLevel(s) {
+  const ctx = new AudioContext();
+  const an = ctx.createAnalyser(); an.fftSize = 512;
+  ctx.createMediaStreamSource(s).connect(an);
+  const data = new Uint8Array(an.fftSize);
+  (function tick() {
+    requestAnimationFrame(tick);
+    an.getByteTimeDomainData(data);
+    let peak = 0; for (const v of data) peak = Math.max(peak, Math.abs(v - 128));
+    if (peak > 2) lastSoundAt = Date.now();
+    $('levelBar').style.width = Math.min(100, peak / 128 * 140) + '%';
+  })();
+  $('levelNote').textContent = 'Play your movie. If this bar stays empty, nothing is being captured.';
+}
+
+function connect() {
+  ws = new WebSocket(`ws://${location.host}`);
+  ws.onopen = () => ws.send(JSON.stringify({ type: 'host-hello' }));
+  ws.onclose = () => { serverLost = true; setStatus('Lost connection to the server'); checkHealth(); };
+  ws.onmessage = (e) => {
+    const msg = JSON.parse(e.data);
+    chain = chain.then(() => handle(msg)).catch(err => console.error(err));
+  };
+}
+function sendWs(msg) { if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(msg)); }
+
+async function handle(msg) {
+  if (msg.type === 'room') return showRoom(msg);
+  if (msg.type === 'join-request') { requests.set(msg.id, msg.name); return draw(); }
+  if (msg.type === 'full') { flash('The room is full. Raise the limit or remove someone.'); return; }
+  if (msg.type === 'listener-joined') { requests.delete(msg.id); names.set(msg.id, msg.name); return callPhone(msg.id); }
+  if (msg.type === 'listener-left') { requests.delete(msg.id); names.delete(msg.id); chats.delete(msg.id); return hangUp(msg.id); }
+  if (msg.type === 'chat') return gotChat(msg);
+  if (msg.type === 'roster') return fillRoster(msg.people);
+  if (msg.type === 'msg') return showMessage(msg);
+  if (msg.type === 'chat-state') { $('chatOn').checked = msg.on; $('chatOnTxt').textContent = msg.on ? 'On' : 'Off';
+    $('chatOffNote').hidden = msg.on; mutedIds = new Set(msg.muted); return draw(); }
+  if (msg.type === 'stats') { phoneStats.set(msg.from, msg.data); alignPhones(); return draw(); }
+  if (msg.type === 'signal') {
+    const pc = peers.get(msg.from);
+    if (!pc) return;
+    if (msg.data.sdp) {
+      const answer = msg.data.sdp;
+      answer.sdp = betterOpus(answer.sdp);
+      await pc.setRemoteDescription(answer);
+    } else if (msg.data.candidate) {
+      await pc.addIceCandidate(msg.data.candidate);
+    }
+  }
+}
+function flash(t) { setStatus(t, true); setTimeout(() => setStatus('Sharing laptop sound', true), 4000); }
+
+// ---------- Messages from phones ----------
+// A pop-up at the top for a few seconds, and the last 3 messages under that person's name.
+function gotChat(msg) {
+  const list = chats.get(msg.from) || [];
+  list.push(msg.text);
+  chats.set(msg.from, list.slice(-3));
+  const t = el('div', 'toast', `💬 ${msg.name}: ${msg.text}`);
+  t.append(el('small', '', msg.approved ? 'listening' : 'waiting for you to let them in · reply in 💬 Chat'));
+  $('toasts').append(t);
+  setTimeout(() => t.remove(), 7000);
+  while ($('toasts').children.length > 3) $('toasts').firstChild.remove();
+  draw();
+  // Also put it in the chat panel, so you can reply from there
+  showMessage({ from: msg.from, fromName: msg.name, to: 'host', toName: 'Host 🎬', text: msg.text, quiet: true });
+}
+
+// ---------- Live chat (group + private) ----------
+// Messages are only kept on this page. When Audio Share stops, they're gone.
+let unread = 0;
+let mutedIds = new Set();
+$('chatOn').onchange = () => sendWs({ type: 'chat-on', on: $('chatOn').checked });
+function openChat(open) {
+  $('chatPanel').classList.toggle('open', open);
+  if (open) { unread = 0; $('badge').hidden = true; $('hostChatText').focus(); $('hostLog').scrollTop = $('hostLog').scrollHeight; }
+}
+$('chatBtn').onclick = () => openChat(!$('chatPanel').classList.contains('open'));
+$('chatClose').onclick = () => openChat(false);
+$('hostChatForm').onsubmit = (e) => {
+  e.preventDefault();
+  const text = $('hostChatText').value.trim();
+  if (!text) return;
+  sendWs({ type: 'msg', to: $('chatTo').value, text });
+  $('hostChatText').value = '';
+};
+function fillRoster(people) {
+  const sel = $('chatTo'), keep = sel.value;
+  sel.replaceChildren(new Option('Everyone', 'all'));
+  for (const p of people) if (p.id !== 'host') sel.append(new Option(`${p.name} (${p.waiting ? 'waiting' : 'private'})`, p.id));
+  sel.value = [...sel.options].some(o => o.value === String(keep)) ? keep : 'all';
+}
+function showMessage(m) {
+  const mine = m.from === 'host';
+  const priv = m.to !== 'all';
+  const d = el('div', 'm' + (mine ? ' mine' : '') + (priv ? ' priv' : ''));
+  d.append(el('span', 'whoLine', (mine ? 'You' : m.fromName) + (priv ? ` → ${m.to === 'host' ? 'you' : m.toName} 🔒` : '')),
+           document.createTextNode(m.text));
+  const log = $('hostLog');
+  log.append(d);
+  while (log.children.length > 300) log.firstChild.remove();
+  log.scrollTop = log.scrollHeight;
+  if (!mine && !$('chatPanel').classList.contains('open')) {
+    unread++; $('badge').textContent = unread; $('badge').hidden = false;
+    if (m.to === 'host' && !m.quiet) toast(`🔒 ${m.fromName} (private): ${m.text}`, 'tap 💬 Chat to reply');
+  }
+}
+function toast(text, sub) {
+  const t = el('div', 'toast', text);
+  if (sub) t.append(el('small', '', sub));
+  $('toasts').append(t);
+  setTimeout(() => t.remove(), 7000);
+  while ($('toasts').children.length > 3) $('toasts').firstChild.remove();
+}
+
+// ---------- QR code + room ----------
+let currentCode = null;
+function showRoom(msg) {
+  if (currentCode !== null && msg.code !== currentCode) {
+    // The code changed: the server has disconnected every phone, so clear our lists too
+    for (const id of [...peers.keys()]) hangUp(id);
+    requests.clear(); names.clear(); phoneStats.clear();
+    draw();
+    $('codeNote').textContent = `New code ${msg.code}. Everyone was disconnected and must scan the new QR code.`;
+  }
+  currentCode = msg.code;
+  $('codeTools').hidden = false;
+  $('code').textContent = msg.code; updateShare();
+  const maxSel = $('max');
+  maxSel.replaceChildren();
+  for (let n = 1; n <= 9; n++) maxSel.append(new Option(n, n, false, n === msg.max));
+  maxSel.disabled = false;
+  maxSel.onchange = () => sendWs({ type: 'set-max', max: Number(maxSel.value) });
+  const sel = $('addr');
+  const current = sel.value;
+  sel.replaceChildren();
+  for (const a of msg.addresses) sel.append(new Option(`${a.address} (${a.adapter})`, a.address));
+  if (current) sel.value = current;
+  sel.onchange = () => showQr(sel.value, msg.port);
+  if (sel.value) showQr(sel.value, msg.port);
+  else qrProblem('No Wi-Fi address found. Is the laptop connected to Wi-Fi?');
+  $('altBox').hidden = msg.addresses.length < 2;
+}
+// ---------- Share the join link (WhatsApp, email, any app) ----------
+let shareIp = '', sharePort = 3000;
+function joinLink() { return `http://${shareIp}:${sharePort}/?code=${$('code').textContent.trim()}`; }
+function shareIntro() { return `🍿 Movie night! Join with your phone and headphones.\n1) Connect to my Wi-Fi first\n2) Open this link in Chrome (room code ${$('code').textContent.trim()}):`; }
+function shareText() { return `${shareIntro()}\n\n${joinLink()}\n\nLink not blue? Copy it and paste it into Chrome's address bar.`; }
+function updateShare() {
+  if (!shareIp || !/^\d{4}$/.test($('code').textContent.trim())) { $('shareBox').hidden = true; return; }
+  $('shareBox').hidden = false;
+  $('shareWa').href = 'https://wa.me/?text=' + encodeURIComponent(shareText());
+  $('shareMail').href = 'mailto:?subject=' + encodeURIComponent('Movie night 🍿') + '&body=' + encodeURIComponent(shareText());
+  $('shareBtn').hidden = !navigator.share;
+}
+// Sending the link as its own "url" lets apps attach it as a real link
+$('shareBtn').onclick = () => navigator.share({ title: 'Movie night 🍿', text: shareIntro(), url: joinLink() }).catch(() => {});
+$('copyBtn').onclick = async () => {
+  try { await navigator.clipboard.writeText(shareText()); $('copyBtn').textContent = '✓ Copied'; }
+  catch { $('copyBtn').textContent = 'Copy failed'; }
+  setTimeout(() => $('copyBtn').textContent = '📋 Copy', 1800);
+};
+function showQr(ip, port) {
+  shareIp = ip; sharePort = port; updateShare();
+  $('qrWaitText').textContent = 'Making your QR code…';
+  $('qr').src = `/qr?ip=${encodeURIComponent(ip)}&t=${Date.now()}`;
+  $('joinUrl').textContent = `http://${ip}:${port}`;
+}
+// The popcorn stays until the QR picture has really loaded
+$('qr').onload = () => { $('qrWait').hidden = true; $('qr').hidden = false; };
+$('qr').onerror = () => qrProblem('The QR code could not be made. In PowerShell run: npm install qrcode, then restart the server. Friends can still type the address and code below.');
+function qrProblem(text) {
+  $('qr').hidden = true;
+  $('qrWait').hidden = false;
+  $('qrWait').classList.add('err');
+  $('qrWaitText').textContent = text;
+}
+
+// ---------- Change or shuffle the room code ----------
+// Asks "Are you sure?" first (click again within 4 s), because it disconnects everyone.
+function confirmClick(btn, label, action) {
+  if (btn.classList.contains('confirm')) {
+    btn.classList.remove('confirm'); btn.textContent = label;
+    return action();
+  }
+  btn.classList.add('confirm');
+  btn.textContent = peers.size || requests.size ? 'Disconnect everyone?' : 'Sure?';
+  setTimeout(() => { btn.classList.remove('confirm'); btn.textContent = label; }, 4000);
+}
+$('shuffle').onclick = () => confirmClick($('shuffle'), '🔀 Shuffle', () => sendWs({ type: 'new-code' }));
+$('setCode').onclick = () => {
+  const c = $('newCode').value.trim();
+  if (!/^[0-9]{4}$/.test(c)) { $('codeNote').textContent = 'Type exactly 4 digits first.'; return; }
+  if (c === currentCode) { $('codeNote').textContent = 'That is already the code.'; return; }
+  confirmClick($('setCode'), 'Set code', () => { sendWs({ type: 'new-code', code: c }); $('newCode').value = ''; });
+};
+
+// Stop the whole app (server included). Asks first, because it ends movie night for everyone.
+$('stopAll').onclick = () => confirmClick($('stopAll'), '⏻ Stop Audio Share', () => {
+  if (ws && ws.readyState === WebSocket.OPEN) {
+    sendWs({ type: 'shutdown' });
+  } else {
+    // Not sharing yet, so there's no live line to the server: ask it directly instead
+    fetch('/shutdown', { method: 'POST', headers: { 'X-Audio-Share': 'stop' } }).catch(() => {});
+  }
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  if (ws) ws.onclose = null;
+  // Cover the page with a "stopped" screen (the page underneath stays, so nothing breaks)
+  const cover = el('div');
+  cover.style.cssText = 'position:fixed;inset:0;background:#0b0b12;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10';
+  cover.append(el('div', '', '🎬'), el('h2', '', 'Audio Share has stopped'), el('p', '', 'You can close this tab.'));
+  cover.firstChild.style.fontSize = '3rem';
+  cover.lastChild.style.color = '#999';
+  document.body.append(cover);
+});
+
+// Allow everyone who is waiting, in the order they asked (the room limit still applies)
+$('allowAll').onclick = () => {
+  for (const id of requests.keys()) sendWs({ type: 'approve', id });
+};
+
+// Show the listener limit box right away (the server confirms the real value once sharing starts)
+for (let n = 1; n <= 9; n++) $('max').append(new Option(n, n, false, n === 6));
+$('max').disabled = true;
+
+// ---------- WebRTC to each phone ----------
+async function callPhone(id) {
+  hangUp(id);
+  const pc = new RTCPeerConnection({ iceServers: [] });
+  peers.set(id, pc);
+  const track = stream.getAudioTracks()[0];
+  track.contentHint = 'music';          // treat it as music, not a voice call
+  pc.addTrack(track, stream);
+  pc.onicecandidate = (e) => { if (e.candidate) sendWs({ type: 'signal', to: id, data: { candidate: e.candidate } }); };
+  pc.onconnectionstatechange = () => draw();
+  const offer = await pc.createOffer();
+  offer.sdp = betterOpus(offer.sdp);    // tell the phone we send stereo
+  await pc.setLocalDescription(offer);
+  sendWs({ type: 'signal', to: id, data: { sdp: pc.localDescription } });
+  draw();
+}
+function hangUp(id) {
+  const pc = peers.get(id);
+  if (pc) { pc.close(); peers.delete(id); }
+  phoneStats.delete(id);
+  draw();
+}
+// Opus: stereo, 128 kbit/s, 10 ms slices
+function betterOpus(sdp) {
+  const m = sdp.match(/a=rtpmap:(\d+) opus\/48000\/2/i);
+  if (!m) return sdp;
+  const pt = m[1];
+  sdp = sdp.replace(/a=ptime:\d+\r\n/g, '');
+  return sdp.replace(new RegExp(`a=fmtp:${pt} (.*)\r\n`), (line, params) =>
+    `a=fmtp:${pt} ${params};stereo=1;sprop-stereo=1;maxaveragebitrate=128000\r\na=ptime:10\r\n`);
+}
+
+// ---------- Matching phones ----------
+// The slowest normal phone sets the pace; faster phones get an extra wait to match it.
+// Phones slower than SLOW_LIMIT are left out, so one struggling phone can't slow everyone down.
+const SLOW_LIMIT = 200;   // ms
+function ownDelay(st) { return Math.max(0, st.total - (st.extra || 0)); }
+function alignPhones() {
+  const own = new Map();
+  for (const [id, st] of phoneStats) own.set(id, ownDelay(st));
+  const normal = [...own.values()].filter(v => v <= SLOW_LIMIT);
+  const pace = normal.length ? Math.max(...normal) : 0;
+  for (const [id, base] of own) {
+    let want = 0;
+    if ($('autoAlign').checked && base <= SLOW_LIMIT) want = Math.round(pace - base);
+    const now = phoneStats.get(id).extra || 0;
+    if (Math.abs(want - now) >= 10) sendWs({ type: 'align', id, extra: want });
+  }
+}
+$('autoAlign').onchange = alignPhones;
+
+// ---------- Health check ----------
+// Runs every 2 seconds and lists anything that looks wrong, with what to try.
+const PHONE_ISSUES = {
+  output: 'phone slow to play sound (Bluetooth, USB-C adapter or sound effects?)',
+  wifi: 'Wi-Fi unsteady on their side',
+  nosound: 'no sound arriving',
+  blocked: 'phone blocked the sound (they need to tap)',
+  slow: 'delay high, cause unclear',
+};
+// What to tell a friend whose phone has a problem (matches the phone page's own advice)
+const PHONE_FIXES = {
+  output: { icon: '🐢', title: 'phone is slow to play the sound', tips: [
+    'Bluetooth off; use wired headphones in the 3.5 mm jack, or the phone speaker.',
+    'Unplug any USB-C headphone adapter.',
+    'Turn off sound effects (Dolby Atmos, Mi Sound, earphone effects).',
+    'Battery saver off; Chrome battery setting "No restrictions".',
+    'On their phone: Details → try "Normal sound".'] },
+  wifi: { icon: '📶', title: 'Wi-Fi is unsteady on their phone', tips: [
+    'Move closer to the router, use the 5 GHz network.',
+    'Turn off mobile data and hotspot on their phone.',
+    'Ask them to tap Rejoin.'] },
+  nosound: { icon: '🔇', title: 'no sound is arriving', bad: true, tips: [
+    'Ask them to tap Rejoin.',
+    'If several phones show this, click Stop sharing in Chrome\'s bar and Start sharing again.'] },
+  blocked: { icon: '👆', title: 'their phone is blocking the sound', tips: [
+    'Ask them to tap "Tap to start sound" and check silent mode / volume.'] },
+  slow: { icon: '⏱', title: 'delay is high, cause unclear', tips: [
+    'Ask them to tap Rejoin.',
+    'Bluetooth off, wired headphones, battery saver off.',
+    'Open their Details: a high "output" means the phone, a high "buffer" or "lost" means Wi-Fi.'] },
+};
+
+if (navigator.getBattery) navigator.getBattery().then(b => { battery = b; }).catch(() => {});
+
+function problem(title, tips, bad) {
+  const d = el('div', 'prob' + (bad ? ' bad' : ''));
+  d.append(el('b', '', title));
+  const ol = el('ol');
+  for (const t of tips) ol.append(el('li', '', t));
+  d.append(ol);
+  return d;
+}
+
+function checkHealth() {
+  const out = [];
+  if (serverLost) {
+    out.push(problem('⛔ The server stopped or can\'t be reached', [
+      'Look at the PowerShell window: is there a red error?',
+      'Start it again: node server.js',
+      'Then reload this page and click Start sharing.'], true));
+  }
+  if (stream && peers.size && Date.now() - lastSoundAt > 15000) {
+    out.push(problem('🔇 No sound captured for 15 seconds', [
+      'Is the movie playing, and not muted inside VLC or the website?',
+      'You may have chosen a window or tab instead of "Entire screen", or left "Also share system audio" off. Click "Stop sharing" in Chrome\'s bar, then Start sharing again.',
+      'Muting Windows is fine: sound is captured before the volume control.'], true));
+  }
+  for (const [id, pc] of peers) {
+    if (pc.connectionState === 'failed') {
+      out.push(problem(`📡 ${names.get(id) || 'A phone'} couldn't connect`, [
+        'Check they are on the same Wi-Fi (not a guest network, mobile data off).',
+        'Ask them to tap Join again.',
+        'If nobody can connect, check the Windows firewall rule for port 3000 is still there.']));
+    }
+  }
+  // Each phone that is too slow or reports a problem gets its own entry with what to try
+  for (const [id, st] of phoneStats) {
+    const name = names.get(id) || 'A phone';
+    const code = st.issue || (ownDelay(st) > SLOW_LIMIT ? (st.output > 120 ? 'output' : 'slow') : null);
+    if (!code || !PHONE_FIXES[code]) continue;
+    const f = PHONE_FIXES[code];
+    out.push(problem(`${f.icon} ${name}: ${f.title} (${st.total} ms)`, f.tips, f.bad));
+  }
+
+  const reports = [...phoneStats.values()];
+  const wobbly = reports.filter(st => st.issue === 'wifi' || st.lost > 0).length;
+  if (reports.length >= 2 && wobbly >= Math.ceil(reports.length / 2)) {
+    out.push(problem('📶 Most phones report Wi-Fi trouble, so the laptop\'s Wi-Fi may be the cause', [
+      'Move the laptop closer to the router, or use a network cable.',
+      'Pause downloads, cloud sync and Windows Update on the laptop.',
+      'Make sure the laptop is on the 5 GHz network too.']));
+  }
+  if (battery && !battery.charging && peers.size) {
+    out.push(problem('🔋 The laptop is on battery', [
+      'Plug it in. Battery saving can slow down sound capture and Wi-Fi.']));
+  }
+  const box = $('health');
+  if (out.length) box.replaceChildren(...out);
+  else box.innerHTML = '<span class="ok">✓ All good</span>';
+}
+setInterval(checkHealth, 2000);
+
+// ---------- Drawing the lists (names are shown as plain text only) ----------
+const COLORS = ['#f5b301', '#60a5fa', '#f472b6', '#34d399', '#a78bfa', '#fb923c', '#22d3ee', '#facc15', '#f87171'];
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+function button(label, cls, onClick) { const b = el('button', 'btn small ' + cls, label); b.onclick = onClick; return b; }
+function person(id, name, info, ...right) {
+  const row = el('div', 'row');
+  const av = el('div', 'avatar', (name || '?').trim().charAt(0).toUpperCase());
+  av.style.background = COLORS[id % COLORS.length];
+  const who = el('div', 'who');
+  who.append(el('div', 'name', name), el('div', 'info', info));
+  const said = chats.get(id);
+  if (said && said.length) {
+    const d = el('div', 'said');
+    for (const m of said) d.append(el('span', '', m));   // shown as plain text only
+    who.append(d);
+  }
+  row.append(av, who, ...right);
+  return row;
+}
+function delayChip(st) {
+  const own = ownDelay(st);
+  const cls = own > SLOW_LIMIT ? 'bad' : own > 125 ? 'warn' : 'good';
+  return el('span', 'chip ' + cls, `${st.total} ms`);
+}
+function draw() {
+  const req = $('requests');
+  req.replaceChildren();
+  for (const [id, name] of requests) {
+    req.append(person(id, name, 'wants to join',
+      button('Allow', 'ok', () => sendWs({ type: 'approve', id })),
+      button('Deny', 'no', () => { requests.delete(id); draw(); sendWs({ type: 'deny', id }); })));
+  }
+  $('reqCard').hidden = requests.size === 0;
+  $('allowAll').hidden = requests.size < 2;
+  $('allowAll').textContent = `✓ Allow all (${requests.size})`;
+  document.title = requests.size ? `(${requests.size}) Join request · Audio Share` : 'Audio Share - Host';
+
+  const list = $('list');
+  list.replaceChildren();
+  for (const [id, pc] of peers) {
+    const st = phoneStats.get(id);
+    let info = pc.connectionState === 'connected' ? 'listening' : pc.connectionState;
+    if (st) {
+      info += ` · ${st.path} sound`;
+      if (st.extra) info += ` · matching wait ${st.extra} ms`;
+      if (st.issue && PHONE_ISSUES[st.issue]) info += ` · ⚠ ${PHONE_ISSUES[st.issue]}`;
+      else if (ownDelay(st) > SLOW_LIMIT) info += ' · too slow (Bluetooth or USB-C adapter?)';
+      if (st.lost) info += ` · losing ${st.lost}/s`;
+    }
+    const right = [];
+    if (st) right.push(delayChip(st));
+    const muted = mutedIds.has(id);
+    right.push(button(muted ? '🔊 Unmute' : '🔇 Mute', '', () => sendWs({ type: 'mute', id, muted: !muted })));
+    right.push(button('Remove', 'no', () => sendWs({ type: 'kick', id })));
+    const row = person(id, names.get(id) || `Phone ${id}`, info, ...right);
+    if (muted) row.querySelector('.name').append(el('span', 'mutedTag', '🔇 muted in chat'));
+    list.append(row);
+  }
+  if (!peers.size) list.innerHTML = '<div class="empty">Nobody yet. Share the QR code!</div>';
+  $('count').textContent = peers.size;
+}
+</script>
+</body>
+</html>

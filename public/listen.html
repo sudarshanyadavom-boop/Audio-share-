@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b12">
+<title>Audio Share</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImcwIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMzc0MTUxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTExODI3Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjQiIGZpbGw9InVybCgjZzApIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTVlN2ViIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTM4IDIyIHExMiAtOSAyNCAwIi8+PHBhdGggZD0iTTI5IDE0IHEyMSAtMTUgNDIgMCIvPjwvZz48Y2lyY2xlIGN4PSI1MCIgY3k9IjI3IiByPSIzLjYiIGZpbGw9IiNlNWU3ZWIiLz48cGF0aCBkPSJNMjQgNjAgVjU0IGEyNiAyNCAwIDAgMSA1MiAwIFY2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTVlN2ViIiBzdHJva2Utd2lkdGg9IjUuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGcgZmlsbD0iI2ZmZmZmZiI+PGNpcmNsZSBjeD0iMzkiIGN5PSI1NCIgcj0iMTMiLz48Y2lyY2xlIGN4PSI1OCIgY3k9IjUwIiByPSIxNSIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNjciIHI9IjE2Ii8+PGNpcmNsZSBjeD0iMzYiIGN5PSI3MCIgcj0iMTEiLz48Y2lyY2xlIGN4PSI2NSIgY3k9IjY5IiByPSIxMiIvPjwvZz48cmVjdCB4PSIxNSIgeT0iNTQiIHdpZHRoPSIxNCIgaGVpZ2h0PSIyMiIgcng9IjYiIGZpbGw9IiNlNWU3ZWIiLz48cmVjdCB4PSI3MSIgeT0iNTQiIHdpZHRoPSIxNCIgaGVpZ2h0PSIyMiIgcng9IjYiIGZpbGw9IiNlNWU3ZWIiLz48cmVjdCB4PSIxOCIgeT0iNTgiIHdpZHRoPSI1IiBoZWlnaHQ9IjE0IiByeD0iMi41IiBmaWxsPSIjZjViMzAxIi8+PHJlY3QgeD0iNzciIHk9IjU4IiB3aWR0aD0iNSIgaGVpZ2h0PSIxNCIgcng9IjIuNSIgZmlsbD0iI2Y1YjMwMSIvPjxwYXRoIGQ9Ik0yNyA1NCBINzMgVjU4IEw3MSA2NiBRNzAgNjguNSA2NyA2OC41IEg1NSBRNTIuNSA2OC41IDUxLjUgNjYgTDUwIDYyIEw0OC41IDY2IFE0Ny41IDY4LjUgNDUgNjguNSBIMzMgUTMwIDY4LjUgMjkgNjYgTDI3IDU4IFoiIGZpbGw9IiMxZjI5MzciLz48cGF0aCBkPSJNMzAuNSA1NyBINDcuNSBMNDYgNjQuNSBRNDUuNSA2NiA0NCA2NiBIMzQgUTMyLjUgNjYgMzIgNjQuNSBaIiBmaWxsPSIjZWY0NDQ0Ii8+PHBhdGggZD0iTTUyLjUgNTcgSDY5LjUgTDY4IDY0LjUgUTY3LjUgNjYgNjYgNjYgSDU2IFE1NC41IDY2IDU0IDY0LjUgWiIgZmlsbD0iIzIyYTZmNSIvPjxwYXRoIGQ9Ik0yNyA1NiBMMjIgNTQgTTczIDU2IEw3OCA1NCIgc3Ryb2tlPSIjMWYyOTM3IiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTMzIDU5IGw1IDAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii43NSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik01NSA1OSBsNSAwIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNzUiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNDQgNzQgcTYgNiAxMiAwIiBzdHJva2U9IiMyYjE2MDAiIHN0cm9rZS13aWR0aD0iMi44IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=">
+<style>
+  :root {
+    --bg: #0b0b12; --card: #161622; --line: #2a2a3a; --text: #f4f4f8; --dim: #9a9ab0;
+    --accent: #f5b301; --good: #22c55e; --warn: #f59e0b; --bad: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(1200px 600px at 50% -10%, #2a1f4a 0%, var(--bg) 60%); color: var(--text);
+    display: flex; flex-direction: column; align-items: center; padding: 28px 18px 40px;
+  }
+  header { text-align: center; margin-bottom: 22px; }
+  .logo { font-size: 2.4rem; }
+  h1 { margin: 4px 0 0; font-size: 1.5rem; letter-spacing: 0.02em; }
+  .sub { color: var(--dim); margin-top: 4px; font-size: 0.95rem; }
+  .card {
+    width: 100%; max-width: 380px; background: var(--card); border: 1px solid var(--line);
+    border-radius: 20px; padding: 22px; box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+  }
+  .screen[hidden] { display: none; }
+  label.field { display: block; color: var(--dim); font-size: 0.85rem; margin: 0 0 6px 4px; }
+  input.text {
+    width: 100%; font-size: 1.15rem; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line);
+    background: #0f0f18; color: var(--text); outline: none; margin-bottom: 14px;
+  }
+  input.text:focus { border-color: var(--accent); }
+  #code { letter-spacing: 0.5em; text-align: center; font-size: 1.5rem; font-weight: 700; }
+  .btn {
+    width: 100%; font-size: 1.15rem; font-weight: 700; padding: 16px; border-radius: 14px; border: 0;
+    background: var(--accent); color: #1a1400; cursor: pointer;
+  }
+  .btn:disabled { opacity: 0.5; }
+  .btn.ghost { background: transparent; color: var(--dim); border: 1px solid var(--line); font-weight: 500; margin-top: 14px; }
+  .msg { margin-top: 14px; min-height: 1.3em; text-align: center; color: var(--dim); }
+  .msg.err { color: var(--bad); }
+
+  .center { text-align: center; }
+  .spinner { width: 54px; height: 54px; border-radius: 50%; border: 5px solid var(--line); border-top-color: var(--accent);
+             margin: 10px auto 18px; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .big { font-size: 1.2rem; font-weight: 600; }
+
+  .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: 0.9rem; font-weight: 600;
+          background: rgba(34,197,94,0.15); color: var(--good); }
+  .pill.warn { background: rgba(245,158,11,0.15); color: var(--warn); }
+  .bars { display: flex; gap: 8px; align-items: flex-end; justify-content: center; height: 90px; margin: 22px 0; }
+  .bars span { width: 14px; border-radius: 7px; background: linear-gradient(var(--accent), #ff7a00); height: 10%; transition: height 80ms linear; }
+
+  .vol { display: flex; align-items: center; gap: 12px; margin: 8px 0 4px; }
+  .vol input { flex: 1; accent-color: var(--accent); height: 28px; }
+
+  details { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+  summary { color: var(--dim); cursor: pointer; }
+  .meter { font-family: ui-monospace, monospace; font-size: 0.9rem; color: var(--dim); line-height: 1.7; margin-top: 10px; }
+  .meter b { color: var(--text); }
+  .seg { display: flex; gap: 8px; margin-top: 10px; }
+  .seg label { flex: 1; text-align: center; padding: 10px; border-radius: 12px; border: 1px solid var(--line); color: var(--dim); }
+  .seg input { display: none; }
+  .seg label:has(input:checked) { border-color: var(--accent); color: var(--text); }
+
+  .alert { text-align: left; margin-top: 18px; border-radius: 14px; padding: 14px 16px; border: 1px solid #5a4316;
+           background: rgba(245,158,11,0.08); }
+  .alert.bad { border-color: #5a2430; background: rgba(239,68,68,0.08); }
+  .alert h3 { margin: 0 0 4px; font-size: 1rem; color: var(--warn); }
+  .alert.bad h3 { color: var(--bad); }
+  .alert .why { color: var(--dim); font-size: 0.88rem; margin-bottom: 8px; }
+  .alert ol { margin: 0; padding-left: 20px; line-height: 1.55; font-size: 0.92rem; }
+  .alert .btn { margin-top: 12px; padding: 12px; font-size: 1rem; }
+  /* Waiting screen: popcorn machine */
+  .popper { position: relative; width: 120px; height: 120px; margin: 4px auto 14px; }
+  .bucket { position: absolute; bottom: 0; left: 30px; width: 60px; height: 64px; background: #ef4444;
+            clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%); animation: shake 1.2s ease-in-out infinite; }
+  .stripes { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 9px, #fff 9px 17px); opacity: .9; }
+  .face { position: absolute; top: 24px; width: 100%; text-align: center; font-weight: 900; color: #1a1a1a; font-size: 0.85rem; }
+  .popper { width: 150px; height: 170px; }
+  .bhai { position: absolute; bottom: 0; left: 15px; width: 120px; height: 150px; transform-origin: 50% 100%; animation: bow 2.4s ease-in-out infinite; }
+  .bhai .glint { animation: glint 2.4s ease-in-out infinite; }
+  @keyframes bow { 0%,55%,100% { transform: rotate(0) } 25% { transform: translateY(3px) rotate(0) scaleY(.94) } 70% { transform: rotate(-3deg) } 85% { transform: rotate(3deg) } }
+  @keyframes glint { 0%,60%,100% { opacity: 0 } 70%,80% { opacity: 1; transform: translateX(8px) } }
+  #sWait { position: relative; overflow: hidden; }
+  #sWait > :not(.rain) { position: relative; z-index: 1; }
+  .rain { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+  .rain i { position: absolute; top: -20px; left: var(--l); width: 13px; height: 11px; border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #fffdf2, #ffe08a); box-shadow: 4px -2px 0 -1px #fff6d6;
+            opacity: .85; animation: fall var(--t) linear var(--d) infinite; }
+  @keyframes fall { from { transform: translateY(0) rotate(0) } to { transform: translateY(560px) rotate(var(--r)) } }
+  .kickScene { width: 100%; max-width: 300px; margin: 0 auto 6px; overflow: hidden; }
+  .kickScene[hidden] { display: none; }
+  .kickScene svg { width: 100%; display: block; overflow: visible; }
+  .kickScene g, .kickScene text { transform-box: fill-box; }
+  .boot { transform-origin: 20% 10%; animation: boot 3.2s ease-in-out infinite; }
+  .boot .pow { opacity: 0; animation: pow 3.2s ease-out infinite; }
+  .kicked { transform-origin: 50% 50%; animation: fly 3.2s ease-in infinite; }
+  .kicked .sweat { animation: sweat 3.2s ease-in-out infinite; }
+  .pops circle { animation: burst 3.2s ease-out infinite; opacity: 0; }
+  .pops circle:nth-child(1) { --x: 40px; --y: -50px } .pops circle:nth-child(2) { --x: 70px; --y: -20px }
+  .pops circle:nth-child(3) { --x: 20px; --y: -70px } .pops circle:nth-child(4) { --x: 80px; --y: -60px }
+  @keyframes boot { 0%,10% { transform: translateX(-130px) rotate(0) } 28% { transform: translateX(-40px) rotate(-14deg) }
+                    36% { transform: translateX(0) rotate(12deg) } 50%,100% { transform: translateX(-130px) rotate(0) } }
+  @keyframes pow { 0%,34% { opacity: 0; transform: scale(.3) } 38% { opacity: 1; transform: scale(1.4) } 52%,100% { opacity: 0; transform: scale(1) } }
+  @keyframes fly { 0%,35% { transform: none; opacity: 1 } 70% { transform: translate(150px,-170px) rotate(600deg) scale(.6); opacity: 1 }
+                   71%,88% { transform: translate(150px,-170px) scale(.6); opacity: 0 } 89% { transform: translateY(-60px); opacity: 0 }
+                   96% { transform: translateY(4px); opacity: 1 } 100% { transform: none; opacity: 1 } }
+  @keyframes sweat { 0%,100% { transform: translateY(0) } 50% { transform: translateY(4px) } }
+  @keyframes burst { 0%,36% { opacity: 0; transform: none } 40% { opacity: 1 } 62%,100% { opacity: 0; transform: translate(var(--x), var(--y)) } }
+  .walker { animation: walk 5s ease-in-out infinite; }
+  .walker .wave { transform-origin: 0% 100%; animation: bye .5s ease-in-out infinite alternate; }
+  .walker .legL { animation: step .4s ease-in-out infinite alternate; }
+  .walker .legR { animation: step .4s ease-in-out infinite alternate-reverse; }
+  .walker .zzz { animation: zzz 1.6s ease-in-out infinite; }
+  .theend { animation: endglow 2s ease-in-out infinite alternate; }
+  @keyframes walk { 0% { transform: translateX(0); opacity: 1 } 10% { transform: translate(4px,-3px) } 20% { transform: translate(18px,0) }
+                    30% { transform: translate(40px,-3px) } 40% { transform: translate(62px,0) } 50% { transform: translate(84px,-3px) }
+                    60% { transform: translate(104px,0) } 70% { transform: translate(124px,-3px) } 78% { transform: translate(140px,0) scale(.8); opacity: 1 }
+                    84%,100% { transform: translate(150px,0) scale(.4); opacity: 0 } }
+  @keyframes bye { from { transform: rotate(-18deg) } to { transform: rotate(18deg) } }
+  @keyframes step { from { transform: translateX(-2px) } to { transform: translateX(2px) } }
+  @keyframes zzz { 0%,100% { transform: translateY(0); opacity: .4 } 50% { transform: translateY(-5px); opacity: 1 } }
+  @keyframes endglow { from { opacity: .7 } to { opacity: 1 } }
+  .wifiJoke { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; text-align: left; }
+  .wjBhai { width: 104px; flex: none; animation: grumble 1.6s ease-in-out infinite; }
+  .wjPhone { transform-box: fill-box; transform-origin: 0% 80%; animation: shakephone .25s ease-in-out infinite alternate; }
+  .wjSteam { animation: zzz 1s ease-in-out infinite; }
+  .wjSay { position: relative; background: #fff; color: #1a1a1a; font-weight: 800; border-radius: 16px; padding: 10px 12px; font-size: 0.98rem; line-height: 1.35; }
+  .wjSay::before { content: ''; position: absolute; left: -8px; top: 50%; margin-top: -8px; border: 8px solid transparent; border-left: 0; border-right-color: #fff; }
+  @keyframes grumble { 0%,100% { transform: rotate(0) } 50% { transform: rotate(-3deg) translateY(2px) } }
+  @keyframes shakephone { from { transform: rotate(-10deg) } to { transform: rotate(10deg) } }
+  .shrugL, .shrugR { transform-box: fill-box; animation: shrug .9s ease-in-out infinite alternate; }
+  .shrugL { transform-origin: 100% 100%; } .shrugR { transform-origin: 0% 100%; }
+  .lockBob { animation: zzz 1.2s ease-in-out infinite; }
+  @keyframes shrug { from { transform: translateY(3px) } to { transform: translateY(-4px) } }
+  .tear { animation: tear 1.1s ease-in infinite; } .t2 { animation-delay: .5s; }
+  @keyframes tear { 0% { transform: translateY(0); opacity: 0 } 15% { opacity: 1 } 100% { transform: translateY(18px); opacity: 0 } }
+  .reach { transform-box: fill-box; transform-origin: 0% 50%; animation: reach 1s ease-in-out infinite alternate; }
+  @keyframes reach { from { transform: rotate(6deg) } to { transform: rotate(-10deg) translateX(3px) } }
+  .gharja { color: #f5b301; font-size: 1.8rem; font-weight: 900; text-shadow: 0 0 18px rgba(245,179,1,.35); }
+  .hatsaale { color: #ef4444; font-size: 1.9rem; font-weight: 900; text-shadow: 0 0 18px rgba(239,68,68,.4); animation: slam 3.2s ease-out infinite; }
+  @keyframes slam { 0%,34% { transform: scale(1) } 40% { transform: scale(1.25) rotate(-3deg) } 48%,100% { transform: scale(1) } }
+  .ramram { font-size: 1.4rem; font-weight: 800; color: #ef4444; text-shadow: 0 0 18px rgba(239,68,68,.35); }
+  .hindi { margin: 6px 0 8px; color: #fff; font-weight: 800; font-size: 1.12rem; line-height: 1.5; text-shadow: 0 0 14px rgba(255,255,255,.45); }
+  .k { position: absolute; bottom: 120px; left: 54px; width: 14px; height: 12px; border-radius: 50%;
+       background: radial-gradient(circle at 35% 35%, #fffdf2, #ffe08a); box-shadow: 4px -2px 0 -1px #fff6d6;
+       animation: pop 1.6s ease-in infinite; }
+  .k2 { animation-delay: .3s; --x: -34px } .k3 { animation-delay: .65s; --x: 30px } .k4 { animation-delay: .95s; --x: -14px } .k5 { animation-delay: 1.25s; --x: 40px }
+  .k { left: 68px; }
+  .k1 { --x: 16px }
+  @keyframes pop { 0% { transform: translate(0,0) scale(.4) } 45% { transform: translate(calc(var(--x) * .6), -44px) scale(1) rotate(160deg) }
+                   100% { transform: translate(var(--x), 10px) scale(.9) rotate(320deg); opacity: 0 } }
+  @keyframes shake { 0%,100% { transform: rotate(0) } 25% { transform: rotate(-4deg) } 75% { transform: rotate(4deg) } }
+  .fun { margin-top: 12px; color: var(--accent); font-weight: 600; min-height: 1.4em; transition: opacity .3s; }
+
+  /* Message the host */
+  .chat { margin-top: 16px; padding: 16px; }
+  .checkCard { margin-top: 16px; padding: 18px; }
+  .checkTitle { font-weight: 800; font-size: 1.1rem; margin-bottom: 10px; }
+  .checkCard .alert { margin: 0; }
+  .good { background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.35); color: #86efac; border-radius: 14px; padding: 14px; line-height: 1.45; }
+  .good small { display: block; color: var(--dim); margin-top: 4px; }
+  #alert:not([hidden]) ~ #checkGood { display: none; }
+  .checkCard[hidden], .tips[hidden], .chips[hidden] { display: none; }
+  body { padding-bottom: 100px; }   /* room so the 💬 button never covers a button */
+  /* Chat lives in a pop-up sheet, opened from the 💬 button */
+  .chatFab { position: fixed; right: 18px; bottom: 18px; z-index: 20; width: 62px; height: 62px; border-radius: 50%; border: 0;
+             background: var(--accent); font-size: 1.7rem; box-shadow: 0 10px 28px rgba(0,0,0,.55); cursor: pointer; animation: fabIn .4s ease; }
+  .chatFab[hidden] { display: none; }
+  .fabBadge { position: absolute; top: -4px; right: -4px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px;
+              background: #ef4444; color: #fff; font-size: 0.8rem; font-weight: 800; line-height: 22px; }
+  .fabBadge[hidden] { display: none; }
+  .chatFab.nudge { animation: nudge .6s ease 3; }
+  @keyframes nudge { 0%,100% { transform: rotate(0) } 25% { transform: rotate(-14deg) scale(1.1) } 75% { transform: rotate(14deg) scale(1.1) } }
+  @keyframes fabIn { from { transform: scale(0) } to { transform: scale(1) } }
+  .sheetShade { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 21; }
+  .sheetShade[hidden] { display: none; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 22; margin: 0; max-height: 82vh; overflow-y: auto;
+           border-radius: 22px 22px 0 0; transform: translateY(105%); transition: transform .28s ease; visibility: hidden; }
+  .sheet.open { transform: none; visibility: visible; }
+  .sheetClose { position: absolute; top: 10px; right: 12px; background: none; border: 0; color: var(--dim); font-size: 1.4rem; cursor: pointer; }
+  .chatTitle { font-weight: 700; margin-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .chips .chip { border: 1px solid var(--line); background: #0f0f18; color: var(--text); border-radius: 999px;
+                 padding: 8px 12px; font-size: 0.9rem; cursor: pointer; }
+  .chips .chip:active { transform: scale(.96); }
+  .chatRow { display: flex; gap: 8px; }
+  .chatRow input { flex: 1; font-size: 1rem; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: #0f0f18; color: var(--text); outline: none; }
+  .chatRow input:focus { border-color: var(--accent); }
+  .chatRow .send { width: 48px; border: 0; border-radius: 12px; background: var(--accent); color: #1a1400; font-size: 1.2rem; cursor: pointer; }
+  .chatLog { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px;
+             padding: 4px 2px; }
+  .chatLog[hidden] { display: none; }
+  .chatLog:empty::before { content: 'No messages yet. Say hi! 👋'; color: #666; font-size: 0.9rem; }
+  .m { max-width: 85%; padding: 8px 12px; border-radius: 14px 14px 14px 4px; background: #262640; font-size: 0.95rem; line-height: 1.35; word-wrap: break-word; }
+  .m.mine { align-self: flex-end; background: #4a3a0a; border-radius: 14px 14px 4px 14px; }
+  .m.priv { outline: 1px dashed #a78bfa; }
+  .m .who { display: block; font-size: 0.75rem; color: var(--dim); margin-bottom: 2px; }
+  .toRow { color: var(--dim); font-size: 0.9rem; margin-bottom: 8px; }
+  .toRow select { font-size: 0.95rem; padding: 6px 8px; background: #0f0f18; color: var(--text); border: 1px solid var(--line); border-radius: 8px; }
+  .chatLock { background: #3a1d1d; color: #fca5a5; border-radius: 12px; padding: 10px 12px; font-size: 0.95rem; margin-bottom: 10px; }
+  .chatLock[hidden] { display: none; }
+  #chatBox.locked .chips, #chatBox.locked .chatRow, #chatBox.locked .toRow { opacity: .35; pointer-events: none; }
+  .chatNote { color: var(--dim); font-size: 0.85rem; margin-top: 8px; min-height: 1.2em; }
+
+  .tips { width: 100%; max-width: 380px; margin-top: 22px; }
+  .mascotRow { display: flex; align-items: flex-end; gap: 6px; margin-bottom: -6px; position: relative; z-index: 1; }
+  .mascot { width: 86px; height: 94px; flex: none; }
+  .mascot .body { animation: hop 1.6s ease-in-out infinite; transform-origin: 60px 122px; }
+  .mascot .arm { animation: point 0.8s ease-in-out infinite alternate; transform-origin: 92px 80px; }
+  .mascot .eyes { animation: blink 4s infinite; transform-origin: 60px 72px; }
+  @keyframes hop { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) rotate(-2deg) } }
+  @keyframes point { from { transform: rotate(-8deg) } to { transform: rotate(14deg) } }
+  @keyframes blink { 0%,92%,100% { transform: scaleY(1) } 95% { transform: scaleY(0.1) } }
+  .bubble { background: var(--accent); color: #1a1400; font-weight: 800; font-size: 0.95rem; line-height: 1.3;
+            padding: 10px 14px; border-radius: 16px 16px 16px 4px; margin-bottom: 40px; box-shadow: 0 6px 18px rgba(245,179,1,0.25);
+            animation: wiggle 2.5s ease-in-out infinite; }
+  @keyframes wiggle { 0%,85%,100% { transform: rotate(0) } 90% { transform: rotate(-3deg) } 95% { transform: rotate(3deg) } }
+  .checklist { background: linear-gradient(160deg, #241a3d, #161622 60%); border: 2px solid var(--accent); border-radius: 20px;
+               padding: 16px; box-shadow: 0 0 0 4px rgba(245,179,1,0.08), 0 16px 34px rgba(0,0,0,0.4); }
+  .tip { display: flex; gap: 12px; align-items: center; padding: 10px 6px; border-bottom: 1px dashed var(--line);
+         opacity: 0; animation: tipIn .5s ease-out forwards; }
+  .tip:last-child { border-bottom: 0; }
+  .tip:nth-of-type(2) { animation-delay: .15s } .tip:nth-of-type(3) { animation-delay: .3s }
+  .tip:nth-of-type(4) { animation-delay: .45s } .tip:nth-of-type(5) { animation-delay: .6s }
+  @keyframes tipIn { from { opacity: 0; transform: translateX(-12px) } to { opacity: 1; transform: none } }
+  .tip .ico { font-size: 1.9rem; width: 46px; height: 46px; display: grid; place-items: center; flex: none;
+              background: rgba(245,179,1,0.12); border-radius: 14px; }
+  .tip b { display: block; font-size: 1.02rem; color: var(--text); }
+  .tip small { display: block; color: var(--dim); font-size: 0.84rem; line-height: 1.4; margin-top: 2px; }
+  @media (prefers-reduced-motion: reduce) { .mascot *, .bubble, .tip, .k, .bucket, .bhai, .bhai *, .rain i, .kickScene *, .hatsaale, .wifiJoke * { animation: none !important; opacity: 1; } }
+  .browserWarn { color: var(--warn); border: 1px solid #5a4316; background: rgba(245,158,11,0.08);
+                 border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; }
+  .browserWarn.good { color: var(--good); border-color: #1d4a30; background: rgba(34,197,94,0.08); }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImcwIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMzc0MTUxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTExODI3Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjQiIGZpbGw9InVybCgjZzApIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTVlN2ViIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTM4IDIyIHExMiAtOSAyNCAwIi8+PHBhdGggZD0iTTI5IDE0IHEyMSAtMTUgNDIgMCIvPjwvZz48Y2lyY2xlIGN4PSI1MCIgY3k9IjI3IiByPSIzLjYiIGZpbGw9IiNlNWU3ZWIiLz48cGF0aCBkPSJNMjQgNjAgVjU0IGEyNiAyNCAwIDAgMSA1MiAwIFY2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTVlN2ViIiBzdHJva2Utd2lkdGg9IjUuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGcgZmlsbD0iI2ZmZmZmZiI+PGNpcmNsZSBjeD0iMzkiIGN5PSI1NCIgcj0iMTMiLz48Y2lyY2xlIGN4PSI1OCIgY3k9IjUwIiByPSIxNSIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNjciIHI9IjE2Ii8+PGNpcmNsZSBjeD0iMzYiIGN5PSI3MCIgcj0iMTEiLz48Y2lyY2xlIGN4PSI2NSIgY3k9IjY5IiByPSIxMiIvPjwvZz48cmVjdCB4PSIxNSIgeT0iNTQiIHdpZHRoPSIxNCIgaGVpZ2h0PSIyMiIgcng9IjYiIGZpbGw9IiNlNWU3ZWIiLz48cmVjdCB4PSI3MSIgeT0iNTQiIHdpZHRoPSIxNCIgaGVpZ2h0PSIyMiIgcng9IjYiIGZpbGw9IiNlNWU3ZWIiLz48cmVjdCB4PSIxOCIgeT0iNTgiIHdpZHRoPSI1IiBoZWlnaHQ9IjE0IiByeD0iMi41IiBmaWxsPSIjZjViMzAxIi8+PHJlY3QgeD0iNzciIHk9IjU4IiB3aWR0aD0iNSIgaGVpZ2h0PSIxNCIgcng9IjIuNSIgZmlsbD0iI2Y1YjMwMSIvPjxwYXRoIGQ9Ik0yNyA1NCBINzMgVjU4IEw3MSA2NiBRNzAgNjguNSA2NyA2OC41IEg1NSBRNTIuNSA2OC41IDUxLjUgNjYgTDUwIDYyIEw0OC41IDY2IFE0Ny41IDY4LjUgNDUgNjguNSBIMzMgUTMwIDY4LjUgMjkgNjYgTDI3IDU4IFoiIGZpbGw9IiMxZjI5MzciLz48cGF0aCBkPSJNMzAuNSA1NyBINDcuNSBMNDYgNjQuNSBRNDUuNSA2NiA0NCA2NiBIMzQgUTMyLjUgNjYgMzIgNjQuNSBaIiBmaWxsPSIjZWY0NDQ0Ii8+PHBhdGggZD0iTTUyLjUgNTcgSDY5LjUgTDY4IDY0LjUgUTY3LjUgNjYgNjYgNjYgSDU2IFE1NC41IDY2IDU0IDY0LjUgWiIgZmlsbD0iIzIyYTZmNSIvPjxwYXRoIGQ9Ik0yNyA1NiBMMjIgNTQgTTczIDU2IEw3OCA1NCIgc3Ryb2tlPSIjMWYyOTM3IiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTMzIDU5IGw1IDAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii43NSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik01NSA1OSBsNSAwIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNzUiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNDQgNzQgcTYgNiAxMiAwIiBzdHJva2U9IiMyYjE2MDAiIHN0cm9rZS13aWR0aD0iMi44IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" width="64" height="64" alt=""></div>
+  <h1>Audio Share</h1>
+  <div class="sub">Hear the movie on your own headphones</div>
+</header>
+
+<!-- 1. Join -->
+<div class="card screen" id="sJoin">
+  <form id="joinForm">
+    <label class="field" for="name">Your name</label>
+    <input class="text" type="text" id="name" maxlength="20" autocomplete="nickname" placeholder="e.g. Ram" required>
+    <label class="field" for="code">Room code</label>
+    <input class="text" id="code" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" required>
+    <button class="btn" type="submit" id="go">Join</button>
+  </form>
+  <div class="msg" id="joinMsg"></div>
+</div>
+
+<!-- 2. Waiting -->
+<div class="card screen center" id="sWait" hidden>
+  <div class="rain" aria-hidden="true"><i style="--l:6%;--d:0s;--t:4.2s;--r:200deg"></i><i style="--l:18%;--d:1.6s;--t:3.6s;--r:-260deg"></i><i style="--l:30%;--d:0.7s;--t:4.6s;--r:300deg"></i><i style="--l:44%;--d:2.4s;--t:3.9s;--r:-180deg"></i><i style="--l:58%;--d:0.3s;--t:4.4s;--r:240deg"></i><i style="--l:70%;--d:1.9s;--t:3.7s;--r:-300deg"></i><i style="--l:82%;--d:1.1s;--t:4.8s;--r:220deg"></i><i style="--l:93%;--d:2.8s;--t:4.1s;--r:-240deg"></i><i style="--l:12%;--d:3.2s;--t:4.5s;--r:180deg"></i><i style="--l:76%;--d:3.6s;--t:3.8s;--r:-200deg"></i></div>
+  <!-- A little popcorn machine popping while you wait -->
+  <div class="popper" aria-hidden="true">
+    <span class="k k1"></span><span class="k k2"></span><span class="k k3"></span><span class="k k4"></span><span class="k k5"></span>
+    <!-- Popcorn bhai: namaste hands, tilak, black shades -->
+    <svg class="bhai" viewBox="0 0 120 150">
+      <defs><clipPath id="tub"><path d="M20 44 H100 L90 146 H30 Z"/></clipPath></defs>
+      <g fill="#fff6d6"><circle cx="32" cy="38" r="13"/><circle cx="50" cy="28" r="15"/><circle cx="70" cy="28" r="15"/><circle cx="88" cy="38" r="13"/><circle cx="60" cy="40" r="12"/></g>
+      <g clip-path="url(#tub)">
+        <rect x="0" y="40" width="120" height="110" fill="#ef4444"/>
+        <rect x="22" y="40" width="9" height="110" fill="#fff"/><rect x="89" y="40" width="9" height="110" fill="#fff"/>
+        <rect x="38" y="40" width="44" height="110" fill="#fff"/>
+      </g>
+      <rect x="16" y="40" width="88" height="9" rx="4" fill="#dc2626"/>
+      <!-- tilak -->
+      <path d="M60 48 C59.3 54 57.2 59.5 57.2 63.2 A2.8 2.8 0 0 0 62.8 63.2 C62.8 59.5 60.7 54 60 48 Z" fill="#ef4444"/>
+      <!-- black shades -->
+      <g class="shades"><rect x="39" y="69" width="18" height="11" rx="4" fill="#111"/><rect x="63" y="69" width="18" height="11" rx="4" fill="#111"/>
+        <path d="M57 72 q3 -2 6 0" stroke="#111" stroke-width="2.4" fill="none"/>
+        <path d="M39 72 L31 70 M81 72 L89 70" stroke="#111" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="glint" d="M42 71.5 l4 0" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g>
+      <path d="M52 87 q8 6 16 0" stroke="#2b1600" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <!-- namaste hands -->
+      <path d="M26 104 q14 14 30 12" stroke="#f2b98a" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M94 104 q-14 14 -30 12" stroke="#f2b98a" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M60 94 C54 100 53 112 56 120 H64 C67 112 66 100 60 94 Z" fill="#f2b98a" stroke="#c98b5e" stroke-width="1.2"/>
+      <path d="M60 97 V119" stroke="#c98b5e" stroke-width="1.2"/>
+    </svg>
+  </div>
+  <div class="big ramram" id="waitTitle">Ram Ram Bhai Sarya ne! 🙏</div>
+  <div class="hindi" id="waitHindi">Kya keh raha tha? Kaddi movie dekhega? Le dekh! 😎</div>
+  <div class="msg" id="waitMsg">The host will let you in shortly.</div>
+</div>
+
+
+
+<!-- 3. Listening -->
+<div class="card screen center" id="sLive" hidden>
+  <span class="pill" id="livePill">Connecting…</span>
+  <div class="bars" id="bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="vol">🔈<input type="range" id="vol" min="0" max="1.5" step="0.01" value="1" aria-label="Volume">🔊</div>
+  <button class="btn" id="again" hidden>▶ Tap to start sound</button>
+  <details>
+    <summary>Details</summary>
+    <div class="meter" id="meter">Measuring…</div>
+    <div class="seg">
+      <label><input type="radio" name="path" value="fast"> Fast sound</label>
+      <label><input type="radio" name="path" value="normal"> Normal sound</label>
+    </div>
+  </details>
+  <button class="btn ghost" id="leave">Leave</button>
+</div>
+
+<!-- 4. Ended -->
+<div class="card screen center" id="sEnd" hidden>
+  <!-- Shown only when the host removes you: the boot kicks the popcorn out -->
+  <div class="kickScene" id="kickScene" hidden aria-hidden="true">
+    <svg viewBox="0 0 260 150">
+      <line x1="10" y1="138" x2="250" y2="138" stroke="#2a2a3a" stroke-width="3" stroke-linecap="round"/>
+      <g class="kicked">
+        <g fill="#fff6d6"><circle cx="138" cy="84" r="9"/><circle cx="150" cy="78" r="10"/><circle cx="163" cy="84" r="9"/></g>
+        <path d="M128 88 H172 L166 138 H134 Z" fill="#ef4444"/>
+        <path d="M137 88 L140 138 H146 L145 88 Z M155 88 L154 138 H160 L163 88 Z" fill="#fff"/>
+        <rect x="125" y="86" width="50" height="6" rx="3" fill="#dc2626"/>
+        <path d="M141 103 l6 6 M147 103 l-6 6 M153 103 l6 6 M159 103 l-6 6" stroke="#1a1a1a" stroke-width="2.4" stroke-linecap="round"/>
+        <ellipse cx="150" cy="122" rx="4" ry="5" fill="#1a1a1a"/>
+        <text x="178" y="80" font-size="14" class="sweat">💦</text>
+      </g>
+      <g class="pops"><circle cx="150" cy="80" r="5" fill="#ffe08a"/><circle cx="150" cy="80" r="4" fill="#fff6d6"/><circle cx="150" cy="80" r="5" fill="#ffe08a"/><circle cx="150" cy="80" r="4" fill="#fff6d6"/></g>
+      <g class="boot">
+        <path d="M30 40 H58 V102 Q86 104 104 116 Q112 122 110 132 H30 Z" fill="#7c4a1e"/>
+        <path d="M30 124 H110 V134 H30 Z" fill="#3b2410"/>
+        <path d="M58 70 l10 -2 M58 80 l10 -2 M58 90 l10 -2" stroke="#e8c08a" stroke-width="2.4" stroke-linecap="round"/>
+        <text x="96" y="104" font-size="16" class="pow">💥</text>
+      </g>
+    </svg>
+  </div>
+  <!-- Shown when the host stops: movie over, popcorn walks home -->
+  <div class="kickScene homeScene" id="homeScene" hidden aria-hidden="true">
+    <svg viewBox="0 0 260 150">
+      <rect x="14" y="10" width="104" height="58" rx="6" fill="#0d0d14" stroke="#3a3a4a" stroke-width="3"/>
+      <text x="66" y="47" text-anchor="middle" font-size="20" font-weight="900" fill="#f5b301" font-family="Georgia, serif" class="theend">THE END</text>
+      <line x1="10" y1="138" x2="250" y2="138" stroke="#2a2a3a" stroke-width="3" stroke-linecap="round"/>
+      <text x="212" y="136" font-size="44">🏠</text>
+      <g class="walker">
+        <g fill="#fff6d6"><circle cx="38" cy="96" r="7"/><circle cx="48" cy="91" r="8"/><circle cx="58" cy="96" r="7"/></g>
+        <path d="M30 99 H66 L61 132 H35 Z" fill="#ef4444"/>
+        <path d="M38 99 L40 132 H45 L44 99 Z M52 99 L51 132 H56 L58 99 Z" fill="#fff"/>
+        <rect x="28" y="97" width="40" height="5" rx="2.5" fill="#dc2626"/>
+        <path d="M40 110 q3 -3 6 0 M50 110 q3 -3 6 0" stroke="#1a1a1a" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <ellipse cx="48" cy="120" rx="3" ry="3.6" fill="#1a1a1a"/>
+        <g class="wave"><path d="M64 112 L76 100" stroke="#f2b98a" stroke-width="4.5" stroke-linecap="round"/><circle cx="77" cy="98" r="3.6" fill="#f2b98a"/></g>
+        <path class="legL" d="M42 132 v6" stroke="#f2b98a" stroke-width="4" stroke-linecap="round"/>
+        <path class="legR" d="M54 132 v6" stroke="#f2b98a" stroke-width="4" stroke-linecap="round"/>
+        <text x="66" y="90" font-size="13" class="zzz">💤</text>
+      </g>
+    </svg>
+  </div>
+  <div id="leaveJokeEnd" hidden><div class="wifiJoke" aria-hidden="true">
+    <svg viewBox="0 0 120 110" class="wjBhai">
+      <g fill="#fff6d6"><circle cx="40" cy="30" r="9"/><circle cx="52" cy="24" r="10"/><circle cx="64" cy="30" r="9"/></g>
+      <path d="M31 33 H73 L67 78 H37 Z" fill="#ef4444"/>
+      <path d="M40 33 L43 78 H48 L47 33 Z M57 33 L56 78 H61 L64 33 Z" fill="#fff"/>
+      <rect x="29" y="31" width="46" height="6" rx="3" fill="#dc2626"/>
+      <path d="M41 44 l7 -3 M63 44 l-7 -3" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/>
+      <path d="M42 49 q3 -3 6 0 M56 49 q3 -3 6 0" stroke="#1a1a1a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M45 64 q7 -7 14 0" stroke="#1a1a1a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path class="tear t1" d="M44 52 q-2 4 0 6 q2 -2 0 -6 Z" fill="#60a5fa"/>
+      <path class="tear t2" d="M60 52 q-2 4 0 6 q2 -2 0 -6 Z" fill="#60a5fa"/>
+      <g class="reach"><path d="M71 58 L96 52" stroke="#f2b98a" stroke-width="4.5" stroke-linecap="round"/><circle cx="98" cy="51.5" r="4" fill="#f2b98a"/></g>
+      <path d="M33 58 L22 70" stroke="#f2b98a" stroke-width="4.5" stroke-linecap="round"/>
+    </svg>
+    <div class="wjSay">Tussi ja rahe ho? Tussi na jao! 😭🙏</div>
+  </div></div>
+  <div id="codeJokeEnd" hidden><div class="wifiJoke" aria-hidden="true">
+    <svg viewBox="0 0 120 110" class="wjBhai">
+      <g fill="#fff6d6"><circle cx="48" cy="30" r="9"/><circle cx="60" cy="24" r="10"/><circle cx="72" cy="30" r="9"/></g>
+      <path d="M39 33 H81 L75 78 H45 Z" fill="#ef4444"/>
+      <path d="M48 33 L51 78 H56 L55 33 Z M65 33 L64 78 H69 L72 33 Z" fill="#fff"/>
+      <rect x="37" y="31" width="46" height="6" rx="3" fill="#dc2626"/>
+      <path d="M49 42 q4 -3 8 0 M63 42 q4 -3 8 0" stroke="#1a1a1a" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="53" cy="48" r="2.4" fill="#1a1a1a"/><circle cx="67" cy="48" r="2.4" fill="#1a1a1a"/>
+      <path d="M53 59 h14" stroke="#1a1a1a" stroke-width="2.4" stroke-linecap="round"/>
+      <g class="shrugL"><path d="M41 56 L24 46" stroke="#f2b98a" stroke-width="4.5" stroke-linecap="round"/><path d="M24 46 l-6 -4 M24 46 l-7 1 M24 46 l-4 -7" stroke="#f2b98a" stroke-width="3" stroke-linecap="round"/></g>
+      <g class="shrugR"><path d="M79 56 L96 46" stroke="#f2b98a" stroke-width="4.5" stroke-linecap="round"/><path d="M96 46 l6 -4 M96 46 l7 1 M96 46 l4 -7" stroke="#f2b98a" stroke-width="3" stroke-linecap="round"/></g>
+      <text x="44" y="104" font-size="20" class="lockBob">🔐</text>
+    </svg>
+    <div class="wjSay">Itne mein itna hi milega! 🤷 Naya code laao, tab andar aao 😎</div>
+  </div></div>
+  <div id="wifiJokeEnd" hidden><div class="wifiJoke" aria-hidden="true">
+    <svg viewBox="0 0 120 110" class="wjBhai">
+      <g fill="#fff6d6"><circle cx="34" cy="30" r="9"/><circle cx="46" cy="24" r="10"/><circle cx="58" cy="30" r="9"/></g>
+      <path d="M25 33 H67 L61 78 H31 Z" fill="#ef4444"/>
+      <path d="M34 33 L37 78 H42 L41 33 Z M51 33 L50 78 H55 L58 33 Z" fill="#fff"/>
+      <rect x="23" y="31" width="46" height="6" rx="3" fill="#dc2626"/>
+      <path d="M36 45 l6 2 M56 45 l-6 2" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="40" cy="50" r="2.4" fill="#1a1a1a"/><circle cx="52" cy="50" r="2.4" fill="#1a1a1a"/>
+      <path d="M40 61 q6 -5 12 0" stroke="#1a1a1a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <g class="wjPhone">
+        <path d="M64 58 L80 50" stroke="#f2b98a" stroke-width="4.5" stroke-linecap="round"/>
+        <rect x="78" y="30" width="22" height="38" rx="4" fill="#1f2937" stroke="#9ca3af" stroke-width="2"/>
+        <g fill="none" stroke="#6b7280" stroke-width="2.4" stroke-linecap="round"><path d="M83 45 q6 -5 12 0"/><path d="M86 49 q3 -2.5 6 0"/></g>
+        <circle cx="89" cy="53" r="1.6" fill="#6b7280"/>
+        <path d="M84 56 l10 8 M94 56 l-10 8" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+      <text x="4" y="22" font-size="13" class="wjSteam">💢</text>
+    </svg>
+    <div class="wjSay">Bhai iska koi Wi-Fi theek karao ya phone naya do isko! 📶😂</div>
+  </div></div>
+  <div class="logo" id="endIcon">👋</div>
+  <div class="big" id="endTitle">You left the room</div>
+  <div class="msg" id="endHint"></div>
+  <button class="btn" style="margin-top:14px" onclick="location.reload()">↻ Join again</button>
+</div>
+
+<!-- Message the host (visible once you've asked to join) -->
+<button class="chatFab" id="chatFab" hidden aria-label="Open chat">💬<span class="fabBadge" id="fabBadge" hidden>0</span></button>
+<div class="sheetShade" id="sheetShade" hidden></div>
+<div class="card chat sheet" id="chatBox">
+  <button class="sheetClose" id="sheetClose" aria-label="Close chat">✕</button>
+  <div class="chatTitle" id="chatTitle">💬 Message the host</div>
+  <div class="chatLog" id="chatLog" hidden></div>
+  <div class="toRow" id="toRow" hidden>To: <select id="chatTo"><option value="all">Everyone</option></select></div>
+  <div class="chatLock" id="chatLock" hidden></div>
+  <div class="chips" id="chips">
+    <button type="button" class="chip" data-t="Bhai andar daal de 🙏">Bhai andar daal de 🙏</button>
+    <button type="button" class="chip" data-t="Knock knock, tera baap aaya 😎">Knock knock, tera baap aaya 😎</button>
+    <button type="button" class="chip" data-t="Popcorn ready hai? 🍿">Popcorn ready hai? 🍿</button>
+    <button type="button" class="chip" data-t="Movie shuru karo yaar 🎬">Movie shuru karo yaar 🎬</button>
+    <button type="button" class="chip" data-t="Awaaz kam hai 🔉">Awaaz kam hai 🔉</button>
+    <button type="button" class="chip" data-t="Pause karo, 2 min ⏸️">Pause karo, 2 min ⏸️</button>
+  </div>
+  <form id="chatForm" class="chatRow">
+    <input id="chatText" maxlength="120" placeholder="Type a message…" autocomplete="off">
+    <button class="send" type="submit" aria-label="Send">➤</button>
+  </form>
+  <div class="chatNote" id="chatNote"></div>
+</div>
+
+<!-- Sound check: replaces the 4 tips once you're listening -->
+<div class="card checkCard" id="checkCard" hidden>
+  <div class="checkTitle">🩺 Sound check</div>
+  <div id="wifiJokeCheck" hidden><div class="wifiJoke" aria-hidden="true">
+    <svg viewBox="0 0 120 110" class="wjBhai">
+      <g fill="#fff6d6"><circle cx="34" cy="30" r="9"/><circle cx="46" cy="24" r="10"/><circle cx="58" cy="30" r="9"/></g>
+      <path d="M25 33 H67 L61 78 H31 Z" fill="#ef4444"/>
+      <path d="M34 33 L37 78 H42 L41 33 Z M51 33 L50 78 H55 L58 33 Z" fill="#fff"/>
+      <rect x="23" y="31" width="46" height="6" rx="3" fill="#dc2626"/>
+      <path d="M36 45 l6 2 M56 45 l-6 2" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="40" cy="50" r="2.4" fill="#1a1a1a"/><circle cx="52" cy="50" r="2.4" fill="#1a1a1a"/>
+      <path d="M40 61 q6 -5 12 0" stroke="#1a1a1a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <g class="wjPhone">
+        <path d="M64 58 L80 50" stroke="#f2b98a" stroke-width="4.5" stroke-linecap="round"/>
+        <rect x="78" y="30" width="22" height="38" rx="4" fill="#1f2937" stroke="#9ca3af" stroke-width="2"/>
+        <g fill="none" stroke="#6b7280" stroke-width="2.4" stroke-linecap="round"><path d="M83 45 q6 -5 12 0"/><path d="M86 49 q3 -2.5 6 0"/></g>
+        <circle cx="89" cy="53" r="1.6" fill="#6b7280"/>
+        <path d="M84 56 l10 8 M94 56 l-10 8" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+      <text x="4" y="22" font-size="13" class="wjSteam">💢</text>
+    </svg>
+    <div class="wjSay">Bhai iska koi Wi-Fi theek karao ya phone naya do isko! 📶😂</div>
+  </div></div>
+  <div class="alert" id="alert" hidden>
+    <h3 id="alertTitle"></h3>
+    <div class="why" id="alertWhy"></div>
+    <ol id="alertTips"></ol>
+    <button class="btn" id="alertRejoin" hidden>↻ Rejoin</button>
+  </div>
+  <div class="good" id="checkGood">✅ <b>Good going!</b> Your sound is working well. Enjoy the movie 🍿
+    <small>If something goes wrong, the fix will show up right here.</small></div>
+</div>
+
+<div class="tips" id="tipsBox">
+  <div class="mascotRow">
+    <!-- Poppy the popcorn: a tiny animated helper pointing at the checklist -->
+    <svg class="mascot" viewBox="0 0 120 130" aria-hidden="true">
+      <g class="body">
+        <circle cx="38" cy="34" r="16" fill="#fff6d6"/><circle cx="60" cy="24" r="18" fill="#fffbe9"/>
+        <circle cx="82" cy="34" r="16" fill="#fff6d6"/><circle cx="50" cy="40" r="14" fill="#fff0c2"/>
+        <circle cx="72" cy="40" r="14" fill="#fff0c2"/>
+        <path d="M24 44 H96 L86 122 H34 Z" fill="#ef4444"/>
+        <path d="M40 44 L46 122 H56 L52 44 Z M68 44 L64 122 H74 L80 44 Z" fill="#fff"/>
+        <g class="eyes"><ellipse cx="50" cy="72" rx="6" ry="7" fill="#1a1a1a"/><ellipse cx="70" cy="72" rx="6" ry="7" fill="#1a1a1a"/>
+          <circle cx="52" cy="70" r="2" fill="#fff"/><circle cx="72" cy="70" r="2" fill="#fff"/></g>
+        <path d="M50 88 Q60 98 70 88" stroke="#1a1a1a" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="42" cy="86" r="4" fill="#ff9aa2" opacity=".8"/><circle cx="78" cy="86" r="4" fill="#ff9aa2" opacity=".8"/>
+      </g>
+      <g class="arm"><path d="M92 80 L112 66" stroke="#ef4444" stroke-width="7" stroke-linecap="round"/><circle cx="113" cy="65" r="6" fill="#ffd8a8"/></g>
+    </svg>
+    <div class="bubble">Psst! 4 quick things<br>for perfect sound 👇</div>
+  </div>
+
+  <div class="checklist">
+    <div class="browserWarn" id="browserWarn" hidden></div>
+    <div class="tip"><span class="ico">🌐</span><div><b>Use a fast browser</b><small>Chrome · Brave · Edge · Opera · Vivaldi · Samsung Internet. iPhone: any browser.</small></div></div>
+    <div class="tip"><span class="ico">🎧</span><div><b>Wired headphones</b><small>3.5 mm jack or phone speaker. No Bluetooth, no USB-C adapter.</small></div></div>
+    <div class="tip"><span class="ico">📱</span><div><b>Screen timeout: 30 min or Never</b><small>Settings → Display → Screen timeout. Keep this page open.</small></div></div>
+    <div class="tip"><span class="ico">🔋</span><div><b>Charged phone, Battery saver off</b><small>Plug it in if you can, so nothing interrupts the sound.</small></div></div>
+  </div>
+</div>
+
+<audio id="player" autoplay playsinline></audio>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const player = $('player');
+
+let ws = null, pc = null, chain = Promise.resolve();
+let meterTimer = null, prev = null;
+let audioCtx = null, srcNode = null, analyser = null, gainNode = null;
+let liveStream = null, receiver = null;
+let extra = 0;            // extra wait (ms) the host asked for, so all phones match
+let ended = false;
+
+// ---------- Browser check ----------
+// Tells each friend whether their browser is a good choice.
+// Good: browsers built on Chrome's engine (Chrome, Brave, Edge, Opera, Vivaldi, Samsung Internet),
+// and on iPhone every browser (Apple makes them all use Safari's engine).
+// Not ideal: Firefox (a bit more delay), old/light browsers, and mini-browsers inside other apps.
+(async function checkBrowser() {
+  const ua = navigator.userAgent;
+  const box = $('browserWarn');
+  const say = (text, good) => {
+    box.textContent = text;
+    box.className = 'browserWarn' + (good ? ' good' : '');
+    box.hidden = false;
+  };
+  if (!window.RTCPeerConnection) return say('⛔ This browser can\'t play the live sound. Please open this page in Chrome, Brave or Edge.');
+  if (/; wv\)|FBAN|FBAV|Instagram|Line\/|MicroMessenger|GSA\//.test(ua)) {
+    return say('⚠ You opened this inside another app. For the lowest delay, tap ⋮ and choose "Open in Chrome" (or your browser).');
+  }
+  const ios = /iPhone|iPad|iPod/.test(ua);
+  let name = null, good = false;
+  if (ios) {
+    good = true;
+    name = /CriOS/.test(ua) ? 'Chrome' : /EdgiOS/.test(ua) ? 'Edge' : /FxiOS/.test(ua) ? 'Firefox' : /OPiOS|OPT\//.test(ua) ? 'Opera' : 'Safari';
+  } else if (navigator.brave && await navigator.brave.isBrave().catch(() => false)) { name = 'Brave'; good = true; }
+  else if (/Edg(A|e)?\//.test(ua))      { name = 'Edge'; good = true; }
+  else if (/OPR\/|Opera/.test(ua))      { name = 'Opera'; good = true; }
+  else if (/Vivaldi/.test(ua))          { name = 'Vivaldi'; good = true; }
+  else if (/SamsungBrowser/.test(ua))   { name = 'Samsung Internet'; good = true; }
+  else if (/Firefox/.test(ua))          { name = 'Firefox'; }
+  else if (/MiuiBrowser|XiaoMi/.test(ua)) { name = 'Mi Browser'; }
+  else if (/UCBrowser|HeyTap|VivoBrowser|Opera Mini|OPiOS/.test(ua)) { name = 'This browser'; }
+  else if (/Chrome\//.test(ua))         { name = 'Chrome'; good = true; }
+  if (good) say(`✓ You're using ${name}: a great choice for low delay.`, true);
+  else if (name) say(`⚠ ${name} can add delay. For the best sync, open this page in Chrome, Brave, Edge, Opera, Vivaldi or Samsung Internet.`);
+})();
+
+
+// ---------- Message the host ----------
+// Before you're let in, messages go only to the host ("knock").
+// Once you're in, it's a live chat: Everyone, the Host, or one person privately.
+// Messages live only on this page: reload or server stop = gone.
+let myId = null;
+let inRoom = false;
+let lastKnock = '';
+function sendChat(text) {
+  text = text.trim();
+  if (!text) return;
+  if (inRoom) sendWs({ type: 'msg', to: $('chatTo').value, text });
+  else { lastKnock = text; sendWs({ type: 'chat', text }); $('chatNote').textContent = 'Sending…'; }
+}
+function lockChat(st) {
+  const why = !st.on ? '🔕 The host has turned the chat off. You can still read messages.'
+            : st.muted ? '🔇 The host has muted you in the chat. You can still read messages.' : '';
+  $('chatLock').textContent = why;
+  $('chatLock').hidden = !why;
+  $('chatBox').classList.toggle('locked', !!why);
+  $('chatText').disabled = !!why;
+}
+function enterChat(id) {
+  myId = id; inRoom = true;
+  $('chatTitle').textContent = '💬 Chat';
+  $('chatLog').hidden = false; $('toRow').hidden = false;
+  $('chatNote').textContent = '';
+}
+function fillRoster(people) {
+  const sel = $('chatTo'), keep = sel.value;
+  sel.replaceChildren(new Option('Everyone', 'all'));
+  for (const p of people) if (p.id !== myId) sel.append(new Option(p.id === 'host' ? p.name : `${p.name} (private)`, p.id));
+  sel.value = [...sel.options].some(o => o.value === String(keep)) ? keep : 'all';
+}
+let fabUnread = 0;
+function openSheet(open) {
+  $('chatBox').classList.toggle('open', open);
+  $('sheetShade').hidden = !open;
+  if (open) { fabUnread = 0; $('fabBadge').hidden = true; const log = $('chatLog'); log.scrollTop = log.scrollHeight; }
+}
+$('chatFab').onclick = () => openSheet(true);
+$('sheetClose').onclick = () => openSheet(false);
+$('sheetShade').onclick = () => openSheet(false);
+function showMessage(m) {
+  const mine = m.from === myId;
+  const priv = m.to !== 'all';
+  const d = document.createElement('div');
+  d.className = 'm' + (mine ? ' mine' : '') + (priv ? ' priv' : '');
+  const who = document.createElement('span');
+  who.className = 'who';
+  who.textContent = (mine ? 'You' : m.fromName) + (priv ? ` → ${m.to === myId ? 'you' : m.toName} 🔒` : '');
+  d.append(who, document.createTextNode(m.text));     // plain text only
+  const log = $('chatLog');
+  log.hidden = false;      // the host can message you even while you wait
+  const atBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 40;
+  log.append(d);
+  while (log.children.length > 200) log.firstChild.remove();
+  if (mine) $('chips').hidden = true;     // quick messages go away after your first message
+  if (atBottom || mine) log.scrollTop = log.scrollHeight;
+  if (!mine && !$('chatBox').classList.contains('open')) {
+    fabUnread++; $('fabBadge').textContent = fabUnread; $('fabBadge').hidden = false;
+    $('chatFab').classList.remove('nudge'); void $('chatFab').offsetWidth; $('chatFab').classList.add('nudge');   // wiggle so they notice
+  }
+}
+for (const c of document.querySelectorAll('.chips .chip')) c.onclick = () => sendChat(c.dataset.t);
+$('chatForm').onsubmit = (e) => { e.preventDefault(); sendChat($('chatText').value); $('chatText').value = ''; };
+
+// ---------- Screens ----------
+function show(id) {
+  for (const s of document.querySelectorAll('.screen')) s.hidden = s.id !== id;
+  // While listening: show the Sound check instead of the 4 tips
+  $('checkCard').hidden = id !== 'sLive';
+  $('tipsBox').hidden = id === 'sLive';
+}
+function joinMsg(t, isErr) { $('joinMsg').textContent = t; $('joinMsg').className = 'msg' + (isErr ? ' err' : ''); }
+function live(text, warn) { $('livePill').textContent = text; $('livePill').className = 'pill' + (warn ? ' warn' : ''); }
+function end(icon, title, hint, scene) {   // scene: 'kick' (removed) or 'home' (movie over)
+  ended = true;
+  $('endIcon').textContent = icon; $('endTitle').textContent = title;
+  $('endIcon').hidden = !!scene;
+  $('kickScene').hidden = scene !== 'kick';
+  $('homeScene').hidden = scene !== 'home';
+  $('wifiJokeEnd').hidden = scene !== 'wifi';
+  $('codeJokeEnd').hidden = scene !== 'code';
+  $('leaveJokeEnd').hidden = scene !== 'leave';
+  $('endTitle').classList.toggle('hatsaale', scene === 'kick');
+  $('endTitle').classList.toggle('gharja', scene === 'home');
+  $('endHint').textContent = hint || '';
+  $('chatFab').hidden = true; openSheet(false);
+  stopSound(); show('sEnd');
+}
+
+// Remember the name; take the room code from the link if it has one (?code=1234)
+$('name').value = localStorage.getItem('name') || '';
+$('code').value = new URLSearchParams(location.search).get('code') || '';
+if ($('name').value && $('code').value) $('go').focus();
+
+// ---------- Joining (the tap also unlocks sound on phones) ----------
+$('joinForm').onsubmit = (e) => {
+  e.preventDefault();
+  localStorage.setItem('name', $('name').value.trim());
+  try { audioCtx = audioCtx || new AudioContext({ latencyHint: 'interactive' }); } catch {}
+  if (audioCtx) audioCtx.resume().catch(() => {});
+  player.play().catch(() => {});
+  $('go').disabled = true;
+  joinMsg('Connecting…');
+  connect();
+};
+$('again').onclick = () => {
+  $('again').hidden = true;
+  if (audioCtx) audioCtx.resume().catch(() => {});
+  player.play().catch(() => {});
+};
+$('leave').onclick = () => { if (ws) { ws.onclose = null; ws.close(); } end('👋', 'You left the room', 'Changed your mind? Tap Join again.', 'leave'); };
+
+function connect() {
+  ws = new WebSocket(`ws://${location.host}`);
+  ws.onopen = () => ws.send(JSON.stringify({ type: 'join', name: $('name').value, code: $('code').value.trim() }));
+  ws.onclose = () => {
+    if (ended) return;
+    if (document.hidden || wasHidden) end('📡', 'You were disconnected while this page was in the background', 'Your phone paused the page. Tap Join again, and keep this page open with the screen on.');
+    else end('📡', 'Lost connection to the laptop', 'Check you are still on the same Wi-Fi, then tap Join again. If it keeps happening, tell the host: their server may have stopped.', 'wifi');
+  };
+  ws.onmessage = (e) => {
+    const msg = JSON.parse(e.data);
+    chain = chain.then(() => handle(msg)).catch(err => console.error(err));
+  };
+}
+function sendWs(msg) { if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(msg)); }
+
+function tryAgain(text) {
+  joinMsg(text, true);
+  $('go').disabled = false;
+  if (ws) { ws.onclose = null; ws.close(); ws = null; }
+}
+
+async function handle(msg) {
+  switch (msg.type) {
+    case 'bad-code': return tryAgain('That room code is wrong.');
+    case 'blocked':  return tryAgain('Too many wrong codes. Wait a minute.');
+    case 'full':     return tryAgain('The room is full.');
+    case 'chat-sent': $('chips').hidden = true; showMessage({ from: myId, to: 'host', toName: 'Host 🎬', text: lastKnock }); $('chatNote').textContent = '✓ Sent to the host'; return;
+    case 'chat-slow': $('chatNote').textContent = 'Wait a few seconds before sending another message.'; return;
+    case 'asked':    myId = msg.id; $('chatFab').hidden = false; show('sWait'); $('waitTitle').textContent = 'Ram Ram Bhai Sarya ne! 🙏'; $('waitHindi').hidden = false; $('waitMsg').textContent = 'The host will let you in shortly.'; return;
+    case 'roster': return fillRoster(msg.people);
+    case 'msg': return showMessage(msg);
+    case 'chat-state': return lockChat(msg);
+    case 'msg-slow': $('chatNote').textContent = 'Slow down a little 🙂'; setTimeout(() => $('chatNote').textContent = '', 2000); return;
+    case 'approved': enterChat(msg.id); show('sWait'); $('waitTitle').textContent = 'You\'re in!'; $('waitHindi').hidden = true; $('waitMsg').textContent = 'Connecting the sound…'; return;
+    case 'denied':   return end('🚫', 'The host didn\'t let you in');
+    case 'kicked':   return end('🚪', 'Hat saale! 🥾', 'The host kicked you out of movie night 😂', 'kick');
+    case 'host-stopped': return end('🎬', 'Chal ghar ja ab! 🏠', 'Movie khatam, ghar jao 😴 Thanks for watching!', 'home');
+    case 'code-changed':
+      history.replaceState(null, '', location.pathname);   // forget the old code from the link
+      return end('🔀', 'The host changed the room code', 'Scan the new QR code, or tap Join again and type the new code.', 'code');
+    case 'host-left':
+      stopSound(); show('sWait');
+      $('waitTitle').textContent = 'The host paused sharing'; $('waitHindi').hidden = true; $('waitMsg').textContent = 'Sound will come back automatically.';
+      return;
+    case 'align': extra = msg.extra; applyExtra(); return;
+    case 'signal': return handleSignal(msg.data);
+  }
+}
+
+async function handleSignal(d) {
+  if (d.sdp && d.sdp.type === 'offer') {
+    if (pc) pc.close();
+    pc = new RTCPeerConnection({ iceServers: [] });
+    pc.onicecandidate = (e) => { if (e.candidate) sendWs({ type: 'signal', data: { candidate: e.candidate } }); };
+    pc.onconnectionstatechange = () => {
+      const s = pc.connectionState;
+      if (s === 'connecting') live('Connecting…', true);
+      if (s === 'connected') live('● Listening live');
+      if (s === 'disconnected') live('Wi-Fi wobble… hold on', true);
+      if (s === 'failed') end('📡', 'The sound connection failed', 'Tap Join again. If it fails again, tell the host: the laptop\'s firewall or Wi-Fi may be blocking it.', 'wifi');
+    };
+    pc.ontrack = (e) => {
+      receiver = e.receiver;
+      applyExtra();
+      liveStream = e.streams[0] || new MediaStream([e.track]);
+      player.srcObject = liveStream;
+      show('sLive');
+      buildAudioGraph();
+      player.play().catch(() => { $('again').hidden = false; });
+      startMeter();
+    };
+    await pc.setRemoteDescription(d.sdp);
+    // Ask for stereo in our own answer too: the phone only decodes stereo if it asked for it
+    const ans = await pc.createAnswer();
+    ans.sdp = ans.sdp.replace(/a=fmtp:(\d+) (.*)\r\n/g, (line, pt, params) =>
+      new RegExp(`a=rtpmap:${pt} opus/`, 'i').test(ans.sdp) && !/stereo=1/.test(params) ? `a=fmtp:${pt} ${params};stereo=1;sprop-stereo=1\r\n` : line);
+    await pc.setLocalDescription(ans);
+    sendWs({ type: 'signal', data: { sdp: pc.localDescription } });
+  } else if (d.candidate && pc) {
+    await pc.addIceCandidate(d.candidate);
+  }
+}
+
+function stopSound() {
+  if (pc) { pc.close(); pc = null; }
+  if (srcNode) { srcNode.disconnect(); srcNode = null; }
+  liveStream = null; receiver = null;
+  clearInterval(meterTimer);
+}
+
+// The phone's sound "waiting room": as small as possible, plus any matching wait from the host
+function applyExtra() {
+  if (!receiver) return;
+  try { receiver.jitterBufferTarget = extra; } catch {}
+  try { receiver.playoutDelayHint = extra / 1000; } catch {}
+  prev = null;
+}
+
+// ---------- Coming back to the page ----------
+// Phones may pause a page in the background. When it comes back, wake the sound up,
+// or show "Join again" if the connection was lost meanwhile.
+let wasHidden = false;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { wasHidden = true; return; }
+  if (audioCtx) audioCtx.resume().catch(() => {});
+  player.play().catch(() => {});
+  if (!ended && ws && ws.readyState !== WebSocket.OPEN) {
+    end('📡', 'You were disconnected while this page was in the background', 'Tap Join again, and keep this page open with the screen on.');
+  }
+  setTimeout(() => { wasHidden = false; }, 3000);
+});
+
+// ---------- Sound: Fast (Web Audio, quickest mode) or Normal (audio player) ----------
+// The live sound always also goes to an "analyser" that drives the dancing bars.
+let soundPath = localStorage.getItem('soundPath') || 'fast';
+for (const r of document.querySelectorAll('input[name=path]')) {
+  r.checked = r.value === soundPath;
+  r.onchange = () => { soundPath = r.value; localStorage.setItem('soundPath', soundPath); buildAudioGraph(); };
+}
+$('vol').value = localStorage.getItem('volume') || 1;
+$('vol').oninput = () => { localStorage.setItem('volume', $('vol').value); setVolume(); };
+
+function buildAudioGraph() {
+  if (!liveStream) return;
+  if (!audioCtx) { player.muted = false; setVolume(); return; }
+  if (srcNode) srcNode.disconnect();
+  srcNode = audioCtx.createMediaStreamSource(liveStream);
+  analyser = analyser || Object.assign(audioCtx.createAnalyser(), { fftSize: 64 });
+  gainNode = gainNode || audioCtx.createGain();
+  gainNode.disconnect();
+  srcNode.connect(analyser);
+  if (soundPath === 'fast') {
+    player.muted = true;       // Chrome needs the player attached, but muted, to feed Web Audio
+    srcNode.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+  } else {
+    player.muted = false;
+  }
+  setVolume();
+  audioCtx.resume().catch(() => {});
+  prev = null;
+}
+function setVolume() {
+  const v = Number($('vol').value);
+  if (gainNode) gainNode.gain.value = v;      // fast path can go a bit above 100%
+  player.volume = Math.min(1, v);             // normal path
+}
+
+// Dancing bars
+const bars = [...document.querySelectorAll('#bars span')];
+const freq = new Uint8Array(32);
+(function draw() {
+  requestAnimationFrame(draw);
+  if (!analyser || $('sLive').hidden) return;
+  analyser.getByteFrequencyData(freq);
+  bars.forEach((b, i) => { b.style.height = Math.max(8, freq[i * 2 + 1] / 255 * 100) + '%'; });
+})();
+
+// ---------- Troubleshooting helper ----------
+// Every second we look at the meter's numbers (smoothed over a few seconds, so one blip
+// doesn't trigger anything) and pick the most likely cause. Its fixes are shown on this
+// page, and the cause is also sent to the host page.
+const PROBLEMS = {
+  output: {
+    title: 'Your phone is slow to play the sound',
+    why: 'The "output" number is high, so something on this phone is holding the sound back.',
+    tips: ['Turn Bluetooth off. Use wired headphones in the 3.5 mm jack, or the phone speaker.',
+           'Unplug any USB-C headphone adapter: those add delay.',
+           'Turn off sound effects (Dolby Atmos, Mi Sound, earphone effects) in Settings → Sound.',
+           'Turn off Battery saver, and set Chrome\'s battery setting to "No restrictions".',
+           'Open Details below and try "Normal sound".',
+           'Use the Chrome browser.'] },
+  wifi: {
+    title: 'Your Wi-Fi is unsteady',
+    why: 'Sound is getting lost or arriving late, so the phone has to hold more of it back.',
+    tips: ['Move closer to the Wi-Fi router.',
+           'Use the 5 GHz Wi-Fi network (often named with "5G").',
+           'Turn off mobile data and hotspot.',
+           'Pause downloads, updates or video calls on this phone.',
+           'Tap Rejoin.'], rejoin: true },
+  nosound: {
+    title: 'No sound is arriving', bad: true,
+    why: 'You are connected, but nothing is coming from the laptop.',
+    tips: ['Tell the host: their sharing may have stopped, or the laptop page was closed.',
+           'Tap Rejoin.'], rejoin: true },
+  blocked: {
+    title: 'Your phone is holding the sound back', bad: true,
+    why: 'Phones only play sound after a tap.',
+    tips: ['Tap "Tap to start sound" above.', 'Check the phone isn\'t on silent or volume zero.'] },
+  slow: {
+    title: 'The delay is high',
+    why: 'None of the usual causes stands out.',
+    tips: ['Tap Rejoin.', 'Tell the host. Their page shows what your phone reports.'], rejoin: true },
+};
+let avg = null;          // smoothed numbers
+let silentTicks = 0;     // seconds with no sound data arriving
+let lastBytes = 0;
+let issue = null;        // current problem code, or null
+let issueSince = 0;
+let lastReport = null;   // last numbers sent to the host
+
+function smooth(key, value) { avg[key] = avg[key] === undefined ? value : avg[key] * 0.7 + value * 0.3; return avg[key]; }
+
+function diagnose(n, bytes) {
+  avg = avg || {};
+  silentTicks = bytes > lastBytes ? 0 : silentTicks + 1;
+  lastBytes = bytes;
+  const output = smooth('output', n.output);
+  const buffer = smooth('buffer', Math.max(0, n.buffer - extra));   // the matching wait is on purpose
+  const network = smooth('network', n.network);
+  const lost = smooth('lost', n.lost);
+  const total = network + buffer + output;
+
+  let found = null;
+  if (silentTicks >= 3) found = 'nosound';
+  else if (soundPath === 'fast' && audioCtx && audioCtx.state !== 'running') found = 'blocked';
+  else if (output > 120) found = 'output';
+  else if (lost >= 1 || buffer > 120 || network > 40) found = 'wifi';
+  else if (total > 200) found = 'slow';
+
+  // Only change what we show after it has lasted 3 seconds (avoids flicker)
+  if (found !== issue) {
+    if (!issueSince) issueSince = Date.now();
+    if (Date.now() - issueSince >= 3000 || found === 'nosound') { issue = found; issueSince = 0; showProblem(); }
+  } else {
+    issueSince = 0;
+  }
+}
+
+function showProblem() {
+  const p = issue && PROBLEMS[issue];
+  $('alert').hidden = !p;
+  $('wifiJokeCheck').hidden = issue !== 'wifi';
+  if (!p) { if ($('livePill').textContent.startsWith('⚠')) live('● Listening live'); return; }
+  $('alert').className = 'alert' + (p.bad ? ' bad' : '');
+  $('alertTitle').textContent = '⚠ ' + p.title;
+  $('alertWhy').textContent = p.why;
+  $('alertTips').replaceChildren(...p.tips.map(t => Object.assign(document.createElement('li'), { textContent: t })));
+  $('alertRejoin').hidden = !p.rejoin;
+  if (issue === 'blocked') $('again').hidden = false;
+  live('⚠ ' + p.title, true);
+}
+$('alertRejoin').onclick = () => location.reload();
+
+// ---------- Delay meter (in Details) ----------
+function startMeter() {
+  clearInterval(meterTimer); prev = null; avg = null; silentTicks = 0; lastBytes = 0; issue = null; issueSince = 0;
+  $('alert').hidden = true; $('wifiJokeCheck').hidden = true;
+  meterTimer = setInterval(updateMeter, 1000);
+}
+async function updateMeter() {
+  if (!pc) return;
+  const stats = await pc.getStats();
+  let rtt = null, inbound = null;
+  stats.forEach(r => {
+    if (r.type === 'candidate-pair' && r.nominated && r.currentRoundTripTime !== undefined) rtt = r.currentRoundTripTime;
+    if (r.type === 'inbound-rtp' && r.kind === 'audio') inbound = r;
+  });
+  if (!inbound) return;
+  let buffer = null;
+  if (prev && inbound.jitterBufferEmittedCount > prev.emitted) {
+    buffer = (inbound.jitterBufferDelay - prev.delay) / (inbound.jitterBufferEmittedCount - prev.emitted) * 1000;
+  }
+  const lost = prev ? Math.max(0, (inbound.packetsLost || 0) - prev.lost) : 0;
+  prev = { delay: inbound.jitterBufferDelay, emitted: inbound.jitterBufferEmittedCount, lost: inbound.packetsLost || 0 };
+  if (buffer === null) {
+    // Nothing new came out of the buffer: if this lasts, no sound is arriving at all
+    if (avg) diagnose({ output: avg.output, buffer: avg.buffer + extra, network: avg.network, lost: 0 }, inbound.bytesReceived || 0);
+    if (lastReport) sendWs({ type: 'stats', data: { ...lastReport, issue } });   // let the host know too
+    return;
+  }
+  const network = rtt !== null ? rtt * 1000 / 2 : 0;
+  let output = 0;
+  if (audioCtx) output = ((audioCtx.outputLatency || 0) + (audioCtx.baseLatency || 0)) * 1000;
+  const total = network + buffer + output;
+  diagnose({ output, buffer, network, lost }, inbound.bytesReceived || 0);
+  const r = n => Math.round(n);
+  $('meter').innerHTML =
+    `Delay <b>${r(total)} ms</b><br>` +
+    `network ${r(network)} · buffer ${r(buffer)} · output ${r(output)}${soundPath === 'normal' ? ' (est.)' : ''}<br>` +
+    `matching wait ${r(extra)} ms · lost ${lost}/s`;
+  lastReport = { total: r(total), network: r(network), buffer: r(buffer), output: r(output), extra: r(extra), lost, path: soundPath };
+  sendWs({ type: 'stats', data: { ...lastReport, issue } });
+}
+</script>
+</body>
+</html>

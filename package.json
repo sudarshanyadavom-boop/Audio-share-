@@ -1,0 +1,24 @@
+{
+  "name": "audio-share",
+  "version": "1.0.0",
+  "description": "Movie night on your own headphones: stream your laptop's sound to every phone on your Wi-Fi with low delay.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "bundle": "esbuild server.js --bundle --platform=node --outfile=dist/server.bundle.js",
+    "icon": "node scripts/make-icon-node.js",
+    "build": "npm run bundle && node scripts/build-exe.js"
+  },
+  "keywords": ["webrtc", "audio", "streaming", "headphones", "movie-night", "lan", "nodejs"],
+  "author": "Lakshmi Yadav",
+  "license": "MIT",
+  "engines": { "node": ">=25" },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "resedit-cli": "^3.1.1"
+  }
+}
