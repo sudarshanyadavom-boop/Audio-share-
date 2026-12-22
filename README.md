@@ -198,7 +198,6 @@ Node.js · [ws](https://github.com/websockets/ws) · [qrcode](https://github.com
 - 📶 Wi-Fi join QR on the host page
 
 ## 📄 License
-
-[MIT](LICENSE) © 2026 Lakshmi Yadav
+(LICENSE) © 2026 Sudarshan Yadav
 
 <p align="center"><i>Made with 🍿 for movie nights, built step by step as a learning project with the help of Claude (Anthropic).</i></p>
